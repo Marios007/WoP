@@ -4,14 +4,16 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 
-//! Responds to a date picker selection or cancellation
+//! Stores the number chosen in a NumberPicker in the given property
 class NumberPickerDelegate extends WatchUi.PickerDelegate {
 
-
+    private var _key as String;
 
     //! Constructor
-    public function initialize() {
+    //! @param key property that receives the picked value
+    public function initialize(key as String) {
         PickerDelegate.initialize();
+        _key = key;
     }
 
     //! Handle a cancel event from the picker
@@ -25,11 +27,8 @@ class NumberPickerDelegate extends WatchUi.PickerDelegate {
     //! @param values The values chosen in the picker
     //! @return true if handled, false otherwise
     public function onAccept(values) as Boolean {
-        if(values[0] < 25) {
-            Properties.setValue("trimester2start", values[0]);
-        } 
-        else  {
-            Properties.setValue("trimester3start", values[0]);
+        if (values[0] != null) {
+            Properties.setValue(_key, values[0]);
         }
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
         return true;

@@ -1,7 +1,6 @@
 <strings>
     <string id="AppName">Gravidanza</string>
     <string id="AppNameAbout">SG-Widget</string>
-    <string id="view_title" scope="foreground">Gravidanza</string>
     <string id="glance_title" scope="glance">Info gravidanza</string>
 
     <string id="menu_name">Impostazioni</string>
@@ -11,8 +10,11 @@
     <string id="trimester2_settings">Inizio trimestre 2</string>
     <string id="trimester3_settings">Inizio trimestre 3</string>
     <string id="info">Informazioni</string>
-    <string id="wop" scope="glance">. SG </string>
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat" scope="glance">$1$ª SG ($2$S + $3$)</string>
     <string id="text_top">Settimana attuale</string>
+    <string id="demoHint">Dati demo</string>
+    <string id="weekLabel">Settimana</string>
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> giorni rimanenti</string>
     <string id="text_countdown3"> giorno rimanente</string>
@@ -26,10 +28,11 @@
 
 
     <!-- Date picker -->
-    <string id="datePickerTitle">Seleziona data</string>
+    <string id="datePickerTitle">Data del parto</string>
     <string id="lmpPickerTitle">Ultima mestruazione</string>
-    <string id="dateChoiceTitle">Seleziona data</string>
     <string id="dateSeparator">-</string>
+    <!-- $1$ = day, $2$ = month name, $3$ = year -->
+    <string id="dateFormat">$1$ $2$ $3$</string>
     <string id="month01">Gen</string>
     <string id="month02">Feb</string>
     <string id="month03">Mar</string>
@@ -61,7 +64,7 @@
     <string id="SettingsTri3">Inizio del 3° trimestre</string>
 
     <!-- SecondPage -->
-    <string id="text_top_page2">Dimensione/peso attuale </string>
+    <string id="text_top_page2">Dimensione/peso </string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Il tuo bambino ora è grande come</string>
@@ -111,8 +114,29 @@
     <string id="size43">Inserisci una data corretta</string>
 
 
-    <!-- Others -->
-    <string id="PopUpMessage">Impostare la data presunta del parto?</string>
+    <!-- setup wizard -->
+    <string id="setupTitle">Configurazione</string>
+    <string id="setupWelcome">Ciao!</string>
+    <string id="setupWelcomeText">Imposta la data del parto per vedere la tua settimana.</string>
+    <string id="setupHint">Premi START</string>
+    <string id="setupDueSub">indicata dal medico</string>
+    <string id="setupLmpSub">1° giorno dell'ultimo ciclo</string>
+    <string id="setupLater">Più tardi</string>
+    <string id="setupLaterSub">Mostra dati demo</string>
+    <string id="setupDoneTitle">Fatto!</string>
+    <string id="setupRestart">Avvia configurazione</string>
 
 
+    <!-- countdown / overdue on the main page -->
+    <string id="text_due_today">Oggi è il termine!</string>
+    <string id="text_overdue_days"> giorni di ritardo</string>
+    <string id="text_overdue_day"> giorno di ritardo</string>
+
+    <!-- glance countdown, $1$ = number of days -->
+    <string id="glance_left" scope="glance">mancano $1$ giorni</string>
+    <string id="glance_left1" scope="glance">manca 1 giorno</string>
+    <string id="glance_today" scope="glance">Termine oggi</string>
+    <string id="glance_over" scope="glance">$1$ giorni di ritardo</string>
+    <string id="glance_over1" scope="glance">1 giorno di ritardo</string>
+    <string id="glance_invalid" scope="glance">Controlla la data</string>
 </strings>

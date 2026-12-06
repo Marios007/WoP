@@ -10,5 +10,4 @@
     <property id="weekSettingInit" type="number">0</property>
     <property id="trimester2start" type="number">13</property>
     <property id="trimester3start" type="number">29</property>
-    <property id="appVersion" type="string">2.9</property>
 </properties>

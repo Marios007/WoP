@@ -4,38 +4,55 @@ import Toybox.WatchUi;
 import Toybox.Application.Properties;
 
 
-//! Create the Basic Drawables custom menu
-function pushBasicCustom() as Void {
-    var customMenu = new WatchUi.CustomMenu(100, Graphics.COLOR_BLACK, {
+//! week counting menu: started week (weekSetting 1) or completed weeks (0),
+//! the current setting is focused
+function createWeekMenu() as WatchUi.CustomMenu {
+    var menu = new WatchUi.CustomMenu(100, Graphics.COLOR_BLACK, {
         :focusItemHeight=>150,
-        :title=>new $.DrawableMenuTitle(),
+        :title=>new $.DrawableMenuTitle(Rez.Strings.SettingsAreaTitle),
         :footer=>new $.DrawableMenuFooter()
     });
-    customMenu.addItem(new $.CustomItem(:item1, WatchUi.loadResource(Rez.Strings.SettingsArea0)));
-    customMenu.addItem(new $.CustomItem(:item2, WatchUi.loadResource(Rez.Strings.SettingsArea1)));
-    WatchUi.pushView(customMenu, new $.BasicCustomDelegate(), WatchUi.SLIDE_UP);
+    menu.addItem(new $.CustomItem(:started, WatchUi.loadResource(Rez.Strings.SettingsArea0) as String));
+    menu.addItem(new $.CustomItem(:completed, WatchUi.loadResource(Rez.Strings.SettingsArea1) as String));
+    menu.setFocus((Properties.getValue("weekSetting") == 1) ? 0 : 1);
+    return menu;
 }
 
+//! open the week counting menu from the settings menu
+function pushWeekMenu() as Void {
+    WatchUi.pushView($.createWeekMenu(), new $.WeekMenuDelegate(null), WatchUi.SLIDE_UP);
+}
 
-//! This is the menu input delegate for the Basic Drawables menu
-class BasicCustomDelegate extends WatchUi.Menu2InputDelegate {
+//! Stores the chosen week counting style. In the setup it continues with the
+//! summary, from the settings menu it explains the chosen style.
+class WeekMenuDelegate extends WatchUi.Menu2InputDelegate {
 
-    //! Constructor
-    public function initialize() {
+    private var _flow as SetupFlow?;
+
+    //! @param flow the running setup, null if opened from the settings menu
+    public function initialize(flow as SetupFlow?) {
         Menu2InputDelegate.initialize();
+        _flow = flow;
     }
 
-    //! Handle an item being selected
-    //! @param item The selected menu item
     public function onSelect(item as MenuItem) as Void {
-        if (item.getId() == :item1) {
-            // Handle first item selection
-            Properties.setValue("weekSetting", 1);
-            WatchUi.pushView(new $.SimpleTextView(WatchUi.loadResource(Rez.Strings.SettingsArea0Text)), new $.SimpleTextDelegate(), WatchUi.SLIDE_UP);
-        } else if (item.getId() == :item2) {
-            // Handle second item selection
-            Properties.setValue("weekSetting", 0);
-            WatchUi.pushView(new $.SimpleTextView(WatchUi.loadResource(Rez.Strings.SettingsArea1Text)), new $.SimpleTextDelegate(), WatchUi.SLIDE_UP);
+        var started = (item.getId() == :started);
+        Properties.setValue("weekSetting", started ? 1 : 0);
+        var flow = _flow;
+        if (flow != null) {
+            flow.showSummary();
+            return;
+        }
+        var text = started ? Rez.Strings.SettingsArea0Text : Rez.Strings.SettingsArea1Text;
+        WatchUi.pushView(new $.SimpleTextView(WatchUi.loadResource(text) as String), new $.SimpleTextDelegate(), WatchUi.SLIDE_UP);
+    }
+
+    public function onBack() as Void {
+        var flow = _flow;
+        if (flow != null) {
+            flow.showDatePicker(null, WatchUi.SLIDE_RIGHT);
+        } else {
+            WatchUi.popView(WatchUi.SLIDE_DOWN);
         }
     }
 }

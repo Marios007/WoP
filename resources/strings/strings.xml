@@ -1,24 +1,26 @@
 <strings>
     <string id="AppName">Pregnancy</string>
     <string id="AppNameAbout">WoP-Widget</string>
-    <string id="view_title" scope="foreground">Pregnancy</string>
     <string id="glance_title" scope="glance">Pregnancy info</string>
 
     <string id="menu_name">Settings</string>
-    <string id="set_birthday">Set date of birth</string>
+    <string id="set_birthday">Set due date</string>
     <string id="set_lmp">Set last period</string>
     <string id="wop_Settings">WoP Settings</string>
     <string id="trimester2_settings">Start Trimester 2</string>
     <string id="trimester3_settings">Start Trimester 3</string>
     <string id="info">About</string>
-    <string id="wop" scope="glance">. WoP </string>
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat" scope="glance">Week $1$ ($2$w $3$d)</string>
     <string id="text_top">Current week</string>
+    <string id="demoHint">Demo data</string>
+    <string id="weekLabel">Week</string>
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> days remaining</string>
     <string id="text_countdown3"> day remaining</string>
     <string id="text_wrong_date1">Please </string>
     <string id="text_wrong_date2">set a valid</string>
-    <string id="text_wrong_date3">birth date</string>
+    <string id="text_wrong_date3">due date</string>
     <string id="first">st</string>
     <string id="second">nd</string>
     <string id="third">rd</string>
@@ -26,10 +28,11 @@
     
 
     <!-- Date picker --> 
-    <string id="datePickerTitle">Pick date</string>
+    <string id="datePickerTitle">Due date</string>
     <string id="lmpPickerTitle">Last period</string>
-    <string id="dateChoiceTitle">Pick date</string>
     <string id="dateSeparator">-</string>
+    <!-- $1$ = day, $2$ = month name, $3$ = year -->
+    <string id="dateFormat">$2$ $1$, $3$</string>
     <string id="month01">Jan</string>
     <string id="month02">Feb</string>
     <string id="month03">Mar</string>
@@ -46,8 +49,8 @@
     <string id="SettingsDayTitle">Day</string>
     <string id="SettingsMonthTitle">Month</string>
     <string id="SettingsYearTitle">Year</string>
-    <string id="group1Title">Date of birth</string>
-    <string id="group1Description">Set the date of birth</string>
+    <string id="group1Title">Due date</string>
+    <string id="group1Description">Set the due date</string>
     <string id="group3Title">Last period</string>
     <string id="group3Description">Set the date of the last period</string>
     <string id="group2Title">Week settings</string>
@@ -75,7 +78,7 @@
     <string id="size7">a blueberry</string>
     <string id="size8">a raspberry</string>
     <string id="size9">a hazelnut</string>
-    <string id="size10">an date</string>
+    <string id="size10">a date</string>
     <string id="size11">a small tomato</string>
     <string id="size12">a plum</string>
     <string id="size13">a peach</string>
@@ -108,11 +111,32 @@
     <string id="size40">a large watermelon</string>
     <string id="size41">a large watermelon</string>
     <string id="size42">a large watermelon</string>
-    <string id="size43">Please set a correct birth date</string>
+    <string id="size43">Please set a correct due date</string>
 
 
-    <!-- Others --> 
-    <string id="PopUpMessage">Set date of birth?</string>
+    <!-- setup wizard -->
+    <string id="setupTitle">Setup</string>
+    <string id="setupWelcome">Welcome!</string>
+    <string id="setupWelcomeText">Set your due date to see your week of pregnancy.</string>
+    <string id="setupHint">Press START</string>
+    <string id="setupDueSub">as given by your doctor</string>
+    <string id="setupLmpSub">first day of last period</string>
+    <string id="setupLater">Later</string>
+    <string id="setupLaterSub">Show demo data</string>
+    <string id="setupDoneTitle">All set!</string>
+    <string id="setupRestart">Run setup</string>
 
 
+    <!-- countdown / overdue on the main page -->
+    <string id="text_due_today">Due date is today!</string>
+    <string id="text_overdue_days"> days overdue</string>
+    <string id="text_overdue_day"> day overdue</string>
+
+    <!-- glance countdown, $1$ = number of days -->
+    <string id="glance_left" scope="glance">$1$ days left</string>
+    <string id="glance_left1" scope="glance">1 day left</string>
+    <string id="glance_today" scope="glance">Due today</string>
+    <string id="glance_over" scope="glance">$1$ days overdue</string>
+    <string id="glance_over1" scope="glance">1 day overdue</string>
+    <string id="glance_invalid" scope="glance">Check due date</string>
 </strings>

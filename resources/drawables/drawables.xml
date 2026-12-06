@@ -1,4 +1,9 @@
 <drawables>
+    <!-- launcher icon (also used in glance and menu titles); the compiler scales it to the launcher size
+         of each watch (30-70 px). The pixel-exact PNG fits most watches (40 px), an SVG would be
+         rendered at 48 px first and get softer on them -->
+    <bitmap id="LauncherIcon" filename="woman_pregnant4040.png" />
+
     <bitmap id="size0" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size1" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size2" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
@@ -7,8 +12,8 @@
     <bitmap id="size5" filename="IconSize/sesame_seed.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size6" filename="IconSize/CornKernel_1.svg" scaleX="38%" scaleY="38%"/>
     <bitmap id="size7" filename="IconSize/blueberry.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size8" filename="IconSize/Raspberry.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size9" filename="IconSize/Hazelnut.svg" scaleX="38%" scaleY="38%" />
+    <bitmap id="size8" filename="IconSize/raspberry.svg" scaleX="38%" scaleY="38%" />
+    <bitmap id="size9" filename="IconSize/hazelnut.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size10" filename="IconSize/dates.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size11" filename="IconSize/tomato.svg" scaleX="38%" scaleY="38%" />
     <bitmap id="size12" filename="IconSize/plum.svg" scaleX="38%" scaleY="38%" />

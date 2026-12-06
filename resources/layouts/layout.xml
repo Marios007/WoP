@@ -1,6 +1,7 @@
 <layouts>
+    <!-- icons: SVG scaled relative to the screen (15% / 12% = 40 / 32 px on a 260 px screen) -->
     <layout id="MainLayout">
-        <bitmap id="LauncherIcon" x="center" y="7%" filename="../drawables/woman_pregnant4040.png" />
+        <bitmap id="mainIcon" x="center" y="7%" filename="../drawables/woman_pregnant_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
         <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="25%" width="80%" height="20%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_XTINY</font>
@@ -30,21 +31,21 @@
     </layout>
 
     <layout id="SecondPageLayout">
-        <bitmap id="fetusIcon" x="center" y="10%" filename="../drawables/baby_fetus_icon4040.png"/>
+        <bitmap id="fetusIcon" x="center" y="10%" filename="../drawables/baby_fetus_pregnancy_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
         <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="30%" width="80%" height="20%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_TINY</font>
                 <font>Gfx.FONT_SYSTEM_XTINY</font>
             </fonts>
         </text-area>
-        <bitmap id="rulerIcon" x="25%" y="50%" filename="../drawables/ruler_white4040.png"/>
+        <bitmap id="rulerIcon" x="25%" y="50%" filename="../drawables/ruler_icon.svg" scaleX="12%" scaleY="12%" scaleRelativeTo="screen" />
         <text-area id="sizeBaby" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_LEFT" text="" x="45%" y="50%" width="90%" height="40%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_SMALL</font>
                 <font>Gfx.FONT_SYSTEM_TINY</font>
             </fonts>
         </text-area>
-        <bitmap id="scaleIcon" x="25%" y="70%" filename="../drawables/scale_white4040.png"/>
+        <bitmap id="scaleIcon" x="25%" y="70%" filename="../drawables/9035543_scale_outline_icon_white.svg" scaleX="12%" scaleY="12%" scaleRelativeTo="screen" />
         <text-area id="weightBaby" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_LEFT" text="" x="45%" y="70%" width="90%" height="40%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_SMALL</font>
@@ -71,6 +72,64 @@
         </text-area>
     </layout>
 
+
+    <!-- setup: welcome screen (first start without a date) -->
+    <layout id="SetupWelcomeLayout">
+        <bitmap id="welcomeIcon" x="center" y="8%" filename="../drawables/woman_pregnant_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
+        <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupWelcome" x="center" y="25%" width="66%" height="13%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_SMALL</font>
+                <font>Gfx.FONT_SYSTEM_TINY</font>
+            </fonts>
+        </text-area>
+        <!-- room for 3 lines also on watches with large fonts (e.g. FR645M) -->
+        <text-area id="text" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupWelcomeText" x="center" y="38%" width="86%" height="39%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_TINY</font>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+        <text-area id="hint" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupHint" x="center" y="77%" width="76%" height="12%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+    </layout>
+
+    <!-- setup: summary (last step) -->
+    <layout id="SetupDoneLayout">
+        <!-- heights fit the large fonts of the FR645M (xtiny 26 px on a 240 px screen) -->
+        <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="17%" width="60%" height="14%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_SMALL</font>
+                <font>Gfx.FONT_SYSTEM_TINY</font>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+        <text-area id="week" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="31%" width="85%" height="14%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_SMALL</font>
+                <font>Gfx.FONT_SYSTEM_TINY</font>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+        <text-area id="dueLabel" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.datePickerTitle" x="center" y="46%" width="80%" height="13%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+        <text-area id="dueDate" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="57%" width="80%" height="14%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_SMALL</font>
+                <font>Gfx.FONT_SYSTEM_TINY</font>
+            </fonts>
+        </text-area>
+        <text-area id="hint" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupHint" x="center" y="74%" width="76%" height="13%">
+            <fonts>
+                <font>Gfx.FONT_SYSTEM_XTINY</font>
+            </fonts>
+        </text-area>
+    </layout>
 
     <layout id="TextOnlyLayout">
 

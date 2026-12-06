@@ -1,6 +1,14 @@
 import Toybox.Lang;
-using Toybox.Application.Properties;
 
+//! one shared table for all pages, created on first use (not in the glance)
+var gStats as WoPstats or Null = null;
+
+function getStats() as WoPstats {
+    if (gStats == null) {
+        gStats = new WoPstats();
+    }
+    return gStats as WoPstats;
+}
 
 class WoPstats {
 
@@ -58,10 +66,12 @@ class WoPstats {
     }
 
     //! @param week the started week (:wopWeek from WoPcalcDates.getDates), independent of the display setting
-    function getStatsforWeek(week as Number) as Array {
-        // Handle overflow with single check
-        var tableIndex = (week < 42) ? week : 43;
-        
+    //! @param valid :valid from getDates; an invalid date shows the "set a correct date" row
+    function getStatsforWeek(week as Number, valid as Boolean) as Array {
+        var tableIndex = 43;
+        if (valid) {
+            tableIndex = (week < 42) ? week : 42; // overdue weeks 42/43 keep the last size
+        }
         return statsTable[tableIndex] as Array;
     }
 }

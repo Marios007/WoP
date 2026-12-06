@@ -1,170 +1,122 @@
 using Toybox.WatchUi;
-using Toybox.System;
 import Toybox.Lang;
 using Toybox.Graphics as G;
 using Toybox.Application.Properties;
 
 (:glance)
 class WoPGlanceView extends WatchUi.GlanceView {
-    var _message = "";
-    var _appTitle;
-    var _textWoP;
-    var _woPDates;
-    var _today;
-    var calculatorGlance;
-    //var _xPosWeek;
-    var GW;
-    var GH;
-    var currentFont;
-    
-    // ADD: Cache these expensive property lookups
-    private var _tri2Start as Number?;
-    private var _tri3Start as Number?;
-    private var _totalWeeks = 40.0;
-    private var _tri1End as Float?;
-    private var _tri2End as Float?;
-    private var _gap = 5;
+
+    private const TOTAL_WEEKS = 40.0;
+    private const GAP = 5;            // gap between the trimester segments in px
+    private const PEN_BACKGROUND = 7;
+    private const PEN_PROGRESS = 8;
+
+    private var _message = "";
+    private var _countdown = null;  // e.g. "noch 196 Tage", null for an invalid date
+    private var _appTitle;
+    private var _weekFormat;
+    private var _woPDates;
+    private var _calc;
+    private var GW;
+    private var GH;
+    //! x start / end of the three trimester segments, calculated once in onLayout
+    private var _segStart as Array<Numeric> = [] as Array<Numeric>;
+    private var _segEnd as Array<Numeric> = [] as Array<Numeric>;
+    private var _colors as Array<Number> = [$.TRI1_COLOR, $.TRI2_COLOR, $.TRI3_COLOR] as Array<Number>;
 
     function initialize(mCalc) {
         WatchUi.GlanceView.initialize();
-        calculatorGlance = mCalc;
+        _calc = mCalc;
     }
 
     // Load your resources here
     function onLayout(dc) {
         _appTitle = WatchUi.loadResource(Rez.Strings.glance_title);
-        _textWoP = WatchUi.loadResource(Rez.Strings.wop);
+        _weekFormat = WatchUi.loadResource(Rez.Strings.weekFormat);
         GW = dc.getWidth();
         GH = dc.getHeight();
+        var tri1End = (Properties.getValue("trimester2start") - 1) / TOTAL_WEEKS * GW;
+        var tri2End = (Properties.getValue("trimester3start") - 1) / TOTAL_WEEKS * GW;
+        _segStart = [0, tri1End + GAP, tri2End + GAP] as Array<Numeric>;
+        _segEnd = [tri1End - GAP, tri2End - GAP, GW] as Array<Numeric>;
     }
 
-    // Called when this View is brought to the foreground. Restore
-    // Restore the state of this View and prepare it to be shown. 
-    // This includes loading resources into memory.
     function onShow() {
-        _woPDates = calculatorGlance.getDates();
-        //_xPosWeek = 100 * 0.4 / _woPDates.get(:week);
-        _message = _woPDates.get(:week) + _textWoP + "("  +(_woPDates.get(:exactWeek)+"W + "+_woPDates.get(:dayInWeek) +")");
-        
-        // Cache property values once
-        if (_tri2Start == null) {
-            _tri2Start = Properties.getValue("trimester2start");
-            _tri3Start = Properties.getValue("trimester3start");
-            _tri1End = (_tri2Start - 1) / _totalWeeks * GW;
-            _tri2End = (_tri3Start - 1) / _totalWeeks * GW;
+        _woPDates = _calc.getDates();
+        if (!_woPDates.get(:valid)) {
+            _message = WatchUi.loadResource(Rez.Strings.glance_invalid);
+            _countdown = null;
+            return;
+        }
+        _message = $.weekLine(_woPDates, _weekFormat);
+        var days = _woPDates.get(:countdown);
+        if (days > 1) {
+            _countdown = Lang.format(WatchUi.loadResource(Rez.Strings.glance_left) as String, [days]);
+        } else if (days == 1) {
+            _countdown = WatchUi.loadResource(Rez.Strings.glance_left1);
+        } else if (days == 0) {
+            _countdown = WatchUi.loadResource(Rez.Strings.glance_today);
+        } else if (days == -1) {
+            _countdown = WatchUi.loadResource(Rez.Strings.glance_over1);
+        } else {
+            _countdown = Lang.format(WatchUi.loadResource(Rez.Strings.glance_over) as String, [-days]);
         }
     }
 
-        // Update the view
     function onUpdate(dc) {
-        dc.setColor(G.COLOR_WHITE, G.COLOR_TRANSPARENT);
-        var penWidth = 7;
-        currentFont = G.FONT_SYSTEM_XTINY;
-
-        var heightAdj = (dc.getFontHeight(currentFont)*0.5)+penWidth;
-
-        dc.drawText(0, ((GH/4)-heightAdj), currentFont, _appTitle, G.TEXT_JUSTIFY_LEFT);
-        dc.drawText(0, ((GH/1.333)-heightAdj), currentFont, _message, G.TEXT_JUSTIFY_LEFT);
-        dc.setPenWidth(penWidth);
-        
-        // Draw background lines using cached values
-        dc.setColor(G.COLOR_DK_GRAY, -1);
-        dc.drawLine(0, (GH/2)-penWidth, _tri1End-_gap, (GH/2)-penWidth);
-        dc.drawLine(_tri1End+_gap, (GH/2)-penWidth, _tri2End-_gap, (GH/2)-penWidth);
-        dc.drawLine(_tri2End+_gap, (GH/2)-penWidth, GW, (GH/2)-penWidth);
-
-        // Progress display with cached values
-        switch (_woPDates.get(:trimester)) {
-            case 1:
-                dc.setPenWidth(8);
-                dc.setColor(G.COLOR_RED, -1);
-                var currentProgress = _woPDates.get(:wopWeek) / _totalWeeks * GW;
-                if (currentProgress > _tri1End-_gap) {
-                    currentProgress = _tri1End-_gap;
-                }
-                dc.drawLine(0, (GH/2)-penWidth, currentProgress, (GH/2)-penWidth);
-                
-                // Marker für aktuelle Position
-                dc.setPenWidth(9);
-                dc.setColor(G.COLOR_BLACK, G.COLOR_BLACK);
-                dc.drawLine(currentProgress, GH/2-2, currentProgress, GH/2-12);
-                dc.setColor(G.COLOR_WHITE, G.COLOR_BLACK);
-                dc.setPenWidth(6);
-                dc.drawLine(currentProgress, GH/2-2, currentProgress, GH/2-12);
-                break;
-                
-            case 2:
-                // Zeichne vollständiges 1. Trimester in Rot (mit Lücke)
-                dc.setPenWidth(8);
-                dc.setColor(G.COLOR_RED, -1);
-                dc.drawLine(0, (GH/2)-penWidth, _tri1End-_gap, (GH/2)-penWidth);
-                
-                // Zeichne Fortschritt im 2. Trimester in Gelb (mit Lücken)
-                dc.setColor(G.COLOR_YELLOW, -1);
-                var currentProgress2 = _woPDates.get(:wopWeek) / _totalWeeks * GW;
-                // Begrenze Fortschritt auf das 2. Trimester
-                if (currentProgress2 > _tri2End-_gap) {
-                    currentProgress2 = _tri2End-_gap;
-                }
-                if (currentProgress2 < _tri1End+_gap) {
-                    currentProgress2 = _tri1End+_gap;
-                }
-                dc.drawLine(_tri1End+_gap, (GH/2)-penWidth, currentProgress2, (GH/2)-penWidth);
-                
-                // Marker für aktuelle Position
-                dc.setPenWidth(9);
-                dc.setColor(G.COLOR_BLACK, G.COLOR_BLACK);
-                dc.drawLine(currentProgress2, GH/2-2, currentProgress2, GH/2-12);
-                dc.setColor(G.COLOR_WHITE, G.COLOR_BLACK);
-                dc.setPenWidth(6);
-                dc.drawLine(currentProgress2, GH/2-2, currentProgress2, GH/2-12);
-                break;
-                
-            case 3:
-                // Zeichne vollständiges 1. Trimester in Rot (mit Lücke)
-                dc.setPenWidth(8);
-                dc.setColor(G.COLOR_RED, -1);
-                dc.drawLine(0, (GH/2)-penWidth, _tri1End-_gap, (GH/2)-penWidth);
-                
-                // Zeichne vollständiges 2. Trimester in Gelb (mit Lücken)
-                dc.setColor(G.COLOR_YELLOW, -1);
-                dc.drawLine(_tri1End+_gap, (GH/2)-penWidth, _tri2End-_gap, (GH/2)-penWidth);
-                
-                // Zeichne Fortschritt im 3. Trimester in Grün (mit Lücke)
-                dc.setColor(G.COLOR_GREEN, -1);
-                var currentProgress3 = _woPDates.get(:wopWeek) / _totalWeeks * GW;
-                // Starte erst ab dem 3. Trimester
-                if (currentProgress3 < _tri2End+_gap) {
-                    currentProgress3 = _tri2End+_gap;
-                }
-                dc.drawLine(_tri2End+_gap, (GH/2)-penWidth, currentProgress3, (GH/2)-penWidth);
-                
-                // Marker für aktuelle Position
-                dc.setPenWidth(9);
-                dc.setColor(G.COLOR_BLACK, G.COLOR_BLACK);
-                dc.drawLine(currentProgress3, GH/2-2, currentProgress3, GH/2-12);
-                dc.setColor(G.COLOR_WHITE, G.COLOR_BLACK);
-                dc.setPenWidth(6);
-                dc.drawLine(currentProgress3, GH/2-2, currentProgress3, GH/2-12);
-                break;
-                
-            default:
-                // Nach der Geburt - alle Trimester vollständig (mit Lücken)
-                dc.setPenWidth(8);
-                dc.setColor(G.COLOR_RED, -1);
-                dc.drawLine(0, (GH/2)-penWidth, _tri1End-_gap, (GH/2)-penWidth);
-                dc.setColor(G.COLOR_YELLOW, -1);
-                dc.drawLine(_tri1End+_gap, (GH/2)-penWidth, _tri2End-_gap, (GH/2)-penWidth);
-                dc.setColor(G.COLOR_GREEN, -1);
-                dc.drawLine(_tri2End+_gap, (GH/2)-penWidth, GW, (GH/2)-penWidth);
-                break;
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
         }
-    } 
+        var font = G.FONT_SYSTEM_XTINY;
+        var heightAdj = (dc.getFontHeight(font)*0.5) + PEN_BACKGROUND;
+        dc.setColor(G.COLOR_WHITE, G.COLOR_TRANSPARENT);
+        // title line: app title left, countdown right; on narrow glances
+        // (e.g. fenix 6: 151 px) the countdown replaces the title
+        var titleY = (GH/4) - heightAdj;
+        var title = _appTitle;
+        if (_countdown != null) {
+            if (dc.getTextWidthInPixels(_appTitle + "  " + _countdown, font) <= GW) {
+                dc.drawText(GW, titleY, font, _countdown, G.TEXT_JUSTIFY_RIGHT);
+            } else {
+                title = _countdown;
+            }
+        }
+        dc.drawText(0, titleY, font, title, G.TEXT_JUSTIFY_LEFT);
+        dc.drawText(0, ((GH/1.333)-heightAdj), font, _message, G.TEXT_JUSTIFY_LEFT);
 
-    // Called when this View is removed from the screen. Save the
-    // state of this View here. This includes freeing resources from
-    // memory.
-    function onHide() {
+        var y = (GH/2) - PEN_BACKGROUND;
+        var trimester = _woPDates.get(:trimester); // 0 = invalid date -> only the gray bar
+
+        // gray background of all trimesters
+        dc.setPenWidth(PEN_BACKGROUND);
+        dc.setColor(G.COLOR_DK_GRAY, -1);
+        for (var i = 0; i < 3; i++) {
+            dc.drawLine(_segStart[i], y, _segEnd[i], y);
+        }
+
+        // past trimesters completely, the current one up to today
+        var marker = null;
+        dc.setPenWidth(PEN_PROGRESS);
+        for (var i = 0; i < trimester; i++) {
+            var end = _segEnd[i];
+            if (i + 1 == trimester) {
+                end = _woPDates.get(:wopWeek) / TOTAL_WEEKS * GW;
+                if (end < _segStart[i]) { end = _segStart[i]; }
+                if (end > _segEnd[i]) { end = _segEnd[i]; }
+                marker = end;
+            }
+            dc.setColor(_colors[i], -1);
+            dc.drawLine(_segStart[i], y, end, y);
+        }
+
+        // marker for the current position
+        if (marker != null) {
+            dc.setPenWidth(9);
+            dc.setColor(G.COLOR_BLACK, G.COLOR_BLACK);
+            dc.drawLine(marker, GH/2-2, marker, GH/2-12);
+            dc.setColor(G.COLOR_WHITE, G.COLOR_BLACK);
+            dc.setPenWidth(6);
+            dc.drawLine(marker, GH/2-2, marker, GH/2-12);
+        }
     }
-
 }

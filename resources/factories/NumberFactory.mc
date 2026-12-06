@@ -52,7 +52,7 @@ class NumberFactory extends WatchUi.PickerFactory {
     //! @param value The number to get the index of
     //! @return The index of the number
     public function getIndex(value as Number) as Number {
-        return (value / _increment) - _start;
+        return (value - _start) / _increment;
     }
 
     //! Generate a Drawable instance for an item

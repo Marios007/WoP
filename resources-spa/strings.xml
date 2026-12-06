@@ -1,7 +1,6 @@
 <strings>
     <string id="AppName">Embarazo</string>
     <string id="AppNameAbout">SG-Widget</string>
-    <string id="view_title" scope="foreground">Embarazo</string>
     <string id="glance_title" scope="glance">Info embarazo</string>
 
     <string id="menu_name">Ajustes</string>
@@ -11,8 +10,11 @@
     <string id="trimester2_settings">Inicio del trimestre 2</string>
     <string id="trimester3_settings">Inicio del trimestre 3</string>
     <string id="info">Acerca de</string>
-    <string id="wop" scope="glance">. SG </string>
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat" scope="glance">$1$.ª SG ($2$S + $3$)</string>
     <string id="text_top">Semana actual</string>
+    <string id="demoHint">Datos de demo</string>
+    <string id="weekLabel">Semana</string>
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> días restantes</string>
     <string id="text_countdown3"> día restante</string>
@@ -26,10 +28,11 @@
 
 
     <!-- Date picker -->
-    <string id="datePickerTitle">Elegir fecha</string>
+    <string id="datePickerTitle">Fecha de parto</string>
     <string id="lmpPickerTitle">Última regla</string>
-    <string id="dateChoiceTitle">Elegir fecha</string>
     <string id="dateSeparator">-</string>
+    <!-- $1$ = day, $2$ = month name, $3$ = year -->
+    <string id="dateFormat">$1$ $2$ $3$</string>
     <string id="month01">ene.</string>
     <string id="month02">feb.</string>
     <string id="month03">mar.</string>
@@ -111,8 +114,29 @@
     <string id="size43">Introduce una fecha correcta</string>
 
 
-    <!-- Others -->
-    <string id="PopUpMessage">¿Configurar la fecha prevista de parto?</string>
+    <!-- setup wizard -->
+    <string id="setupTitle">Configuración</string>
+    <string id="setupWelcome">¡Hola!</string>
+    <string id="setupWelcomeText">Indica la fecha prevista de parto para ver tu semana.</string>
+    <string id="setupHint">Pulsa START</string>
+    <string id="setupDueSub">indicada por el médico</string>
+    <string id="setupLmpSub">1.er día de la última regla</string>
+    <string id="setupLater">Más tarde</string>
+    <string id="setupLaterSub">Mostrar datos demo</string>
+    <string id="setupDoneTitle">¡Listo!</string>
+    <string id="setupRestart">Iniciar configuración</string>
 
 
+    <!-- countdown / overdue on the main page -->
+    <string id="text_due_today">¡Hoy es la fecha prevista!</string>
+    <string id="text_overdue_days"> días de retraso</string>
+    <string id="text_overdue_day"> día de retraso</string>
+
+    <!-- glance countdown, $1$ = number of days -->
+    <string id="glance_left" scope="glance">faltan $1$ días</string>
+    <string id="glance_left1" scope="glance">falta 1 día</string>
+    <string id="glance_today" scope="glance">Es hoy</string>
+    <string id="glance_over" scope="glance">$1$ días de retraso</string>
+    <string id="glance_over1" scope="glance">1 día de retraso</string>
+    <string id="glance_invalid" scope="glance">Revisa la fecha</string>
 </strings>

@@ -16,6 +16,7 @@ class WoPcalcDates {
     private var _today;
     private var _weeksDict;
     private const PREGNANCY_DAYS = 280;
+    private const MAX_OVERDUE_DAYS = 14; // shown as overdue until 42+0, invalid afterwards
     private const DEMO_DAYS_UNTIL_DUE = 207; // demo date: pregnant already 10 weeks 3 days
 
 
@@ -75,11 +76,6 @@ class WoPcalcDates {
         return _dateOfBirth;
     }
 
-    //! days until birth (calendar days, can be negative after the due date)
-    function calculateCountdown(dateOfBirth as Time.Moment, today as Time.Moment) {
-        return daysBetween(today, dateOfBirth).toString();
-    }
-
     //! today as UTC midnight of the local calendar day
     function getToday() {
         _today = localDateAsUtcMidnight(Time.now());
@@ -98,41 +94,42 @@ class WoPcalcDates {
     }
 
     //! calculate the week of pregnancy, return a dict with all information
+    //! :valid      false if the due date is more than 280 days ahead or more than 14 days ago
+    //! :countdown  days until the due date, negative when overdue
     //! :wopWeek    started week (1-based, "SSW" numbering) - drives trimester, arc and stats table
     //! :exactWeek  completed weeks
     //! :dayInWeek  day within the current week
     //! :week       the number to display, depending on the weekSetting
+    //! :trimester  1-3, 0 if not valid
     function getDates(){
-        var dateOfBirth = getDateOfBirth();
-        var today = getToday();
-        var daysPregnant = PREGNANCY_DAYS - daysBetween(today, dateOfBirth);
-        if (daysPregnant < 0) {
-            daysPregnant = 42 * 7; //due date too far in the future -> force the invalid date screen (week > 41)
+        var countdown = daysBetween(getToday(), getDateOfBirth());
+        var daysPregnant = PREGNANCY_DAYS - countdown;
+        var valid = daysPregnant >= 0 && daysPregnant <= PREGNANCY_DAYS + MAX_OVERDUE_DAYS;
+        if (!valid) {
+            daysPregnant = 0;
         }
         var completedWeeks = daysPregnant / 7;
         var dayInWeek = daysPregnant % 7;
         var wopWeek = completedWeeks + 1;
         var week = (Properties.getValue("weekSetting") == 1) ? wopWeek : completedWeeks;
-        var trimester = getTrimester(wopWeek);
-        var angle = getAngle(wopWeek);
+        var trimester = valid ? getTrimester(wopWeek) : 0;
+        var angle = getAngle(wopWeek > 40 ? 40 : wopWeek); // full circle from week 40 on, also when overdue
         var tri2angle = getAngle(Properties.getValue("trimester2start"));
         var tri3angle = getAngle(Properties.getValue("trimester3start"));
         _weeksDict = {
+            :valid => valid, :countdown => countdown,
             :week => week, :wopWeek => wopWeek, :exactWeek => completedWeeks, :dayInWeek => dayInWeek, :trimester => trimester,
             :angle => angle, :tri2angle => tri2angle, :tri3angle => tri3angle
         };
         return _weeksDict;
     }
 
-    // return the trimester according to the started week (SSW numbering)
+    // return the trimester according to the started week (SSW numbering);
+    // overdue weeks still belong to the 3rd trimester
     function getTrimester(week) {
-        var tri1end = Properties.getValue("trimester2start") - 1; //end of trimester 1
-        var tri2end = Properties.getValue("trimester3start") - 1; //end of trimester 2
-
-        if (week <= tri1end)  {return 1; }
-        if (week <= tri2end)  {return 2; }
-        if (week <= 41)  {return 3; }
-        else {return 0;}
+        if (week < Properties.getValue("trimester2start"))  {return 1; }
+        if (week < Properties.getValue("trimester3start"))  {return 2; }
+        return 3;
     }
 
     //convert week to an angle to draw the arc
@@ -140,4 +137,12 @@ class WoPcalcDates {
         var weekAsAngle = (90-week*9)%360;
         return weekAsAngle;
     }
+}
+
+//! week line from the localized pattern Rez.Strings.weekFormat, e.g. "Week 30 (29w 3d)"
+//! or "30. SSW (29W + 3)" ($1$ = displayed week, $2$ = completed weeks, $3$ = days);
+//! shared by the main page, the setup summary and the glance
+(:glance)
+function weekLine(dates, format as Lang.String) as Lang.String {
+    return Lang.format(format, [dates.get(:week), dates.get(:exactWeek), dates.get(:dayInWeek)]);
 }

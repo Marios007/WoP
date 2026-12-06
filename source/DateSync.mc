@@ -3,6 +3,7 @@ using Toybox.Time;
 using Toybox.Time.Gregorian;
 using Toybox.Application.Properties;
 using Toybox.Application.Storage;
+using Toybox.WatchUi;
 
 //! Keeps the due date (day/month/year) and the last menstrual period
 //! (lmpDay/lmpMonth/lmpYear) properties consistent: due = lmp + 280 days.
@@ -82,6 +83,14 @@ function reconcileDates() as Boolean {
         setDatesFromDue(due[0], due[1], due[2]);
     }
     return true;
+}
+
+//! localized date with month name, e.g. "Feb 1, 2027" / "1. Feb 2027" - unambiguous in
+//! every language (the watch only reports "English", not US or UK, so a numeric
+//! format would be misread by somebody); for menu sub labels, not needed in the glance
+function formatDate(day as Number, month as Number, year as Number) as String {
+    var monthName = WatchUi.loadResource($.monthIds()[month - 1] as ResourceId) as String;
+    return Lang.format(WatchUi.loadResource(Rez.Strings.dateFormat) as String, [day, monthName, year]);
 }
 
 (:glance)

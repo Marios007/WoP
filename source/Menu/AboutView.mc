@@ -1,17 +1,19 @@
 using Toybox.WatchUi;
 using Toybox.System;
 using Toybox.Graphics as Gfx;
-import Toybox.Application.Properties;
+
+//! app version shown on the about page - update with every release
+const APP_VERSION = "3.0";
 
 class AboutView extends WatchUi.View {
 
-  var aboutTitle, aboutVersion, aboutWeb, hfx, spacing;
+  var aboutTitle, aboutVersion, hfx, spacing;
 
   function initialize() {
     spacing = System.getDeviceSettings().screenHeight < 160 ? 1.1 : 1.3;
 
     aboutTitle = WatchUi.loadResource(Rez.Strings.AppNameAbout);
-    aboutVersion = Properties.getValue("appVersion");
+    aboutVersion = APP_VERSION;
     hfx = Gfx.getFontHeight(Gfx.FONT_XTINY) * spacing;
     View.initialize();
   }
@@ -19,7 +21,6 @@ class AboutView extends WatchUi.View {
   function onUpdate(dc) {
     dc.setColor( Gfx.COLOR_BLACK, Gfx.COLOR_BLACK );
     dc.clear();
-    aboutVersion = Properties.getValue("appVersion");
     var posY = dc.getHeight()/2.5;
     var titleHeight = dc.getFontHeight(Gfx.FONT_MEDIUM) * spacing * spacing;
     write(dc, aboutTitle, Gfx.COLOR_WHITE, Gfx.FONT_MEDIUM, posY - titleHeight);

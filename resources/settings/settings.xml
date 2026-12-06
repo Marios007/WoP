@@ -22,7 +22,7 @@
     </setting>
 
     <setting propertyKey="@Properties.year" title="@Strings.SettingsYearTitle">
-      <settingConfig type="numeric" min="2026" max="2030" required="true"/>
+      <settingConfig type="numeric" min="2025" max="2035" required="true"/>
     </setting>
   </group>
   <group id="groupLmp" title="@Strings.group3Title" description="@Strings.group3Description">
@@ -48,7 +48,7 @@
     </setting>
 
     <setting propertyKey="@Properties.lmpYear" title="@Strings.SettingsYearTitle">
-      <settingConfig type="numeric" min="2025" max="2030" required="true"/>
+      <settingConfig type="numeric" min="2024" max="2035" required="true"/>
     </setting>
   </group>
   <group id="groupArea" title="@Strings.group2Title" description="@Strings.group2Description">

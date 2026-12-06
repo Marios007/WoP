@@ -2,21 +2,18 @@ import Toybox.Graphics;
 import Toybox.WatchUi;
 import Toybox.Lang;
 
+//! page 3: size comparison with a fruit or vegetable
 class WoPView3 extends WatchUi.View {
 
     private var center_x;
     private var center_y;
     private var _currentWoP;
-    private var _textTop;
     private var _textSize;
-    var trimester;
+    private var _trimester;
     private var calculator;
-    private var stats = new WoPstats();
     private var drawer;
-    var week;
     private var _image;
     private var _imageRezId = null;
-    private var data as Array or Null = [];
 
     function initialize(mCalc, mDrawer) {
         drawer = mDrawer;
@@ -29,41 +26,32 @@ class WoPView3 extends WatchUi.View {
         setLayout(Rez.Layouts.ThirdPageLayout(dc));
         center_x = dc.getWidth()/2;
         center_y = dc.getHeight()/2;
-        _textTop = findDrawableById("textTop");
         _textSize = findDrawableById("textSizeName");
+        (findDrawableById("textTop") as WatchUi.TextArea).setText(WatchUi.loadResource(Rez.Strings.firstLine) as String);
+        _imageRezId = null; // the layout was recreated -> set text and image again
     }
 
-    // Called when this View is brought to the foreground. Restore
-    // the state of this View and prepare it to be shown. This includes
-    // loading resources into memory.
-    function onShow() as Void {
+    //! recalculate the values (called on every update, see WoPView);
+    //! text and image are only reloaded when the week changes
+    private function refresh() as Void {
         _currentWoP = calculator.getDates();
-        _textTop.setText(WatchUi.loadResource(Rez.Strings.firstLine));
-        trimester = _currentWoP.get(:trimester);
-        week = _currentWoP.get(:wopWeek);
-        data  = stats.getStatsforWeek(week) as Array;
-        _textSize.setText(WatchUi.loadResource(data[3]));
+        _trimester = _currentWoP.get(:trimester);
+        var data = $.getStats().getStatsforWeek(_currentWoP.get(:wopWeek), _currentWoP.get(:valid)) as Array;
         if (data[4] != _imageRezId) {
             _imageRezId = data[4];
+            _textSize.setText(WatchUi.loadResource(data[3]));
             _image = new WatchUi.Bitmap({:rezId=>data[4], :locX=>center_x, :locY=>center_y});
             var dims = _image.getDimensions();
             _image.setLocation(center_x - (dims[0]/2), center_y - (dims[1]/2));
         }
-        
     }
 
     // Update the view
     function onUpdate(dc) as Void {
+        refresh();
         // Call the parent onUpdate function to redraw the layout
         View.onUpdate(dc);
-        drawer.drawStatusCircle(dc, center_x, center_y, trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
+        drawer.drawStatusCircle(dc, center_x, center_y, _trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
         _image.draw(dc);
     }
-
-    // Called when this View is removed from the screen. Save the
-    // state of this View here. This includes freeing resources from
-    // memory.
-    function onHide() as Void {
-    }
-    
 }

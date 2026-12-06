@@ -1,20 +1,18 @@
 import Toybox.Graphics;
 import Toybox.WatchUi;
 import Toybox.Lang;
-using Toybox.System;
 
+//! page 2: size and weight of the baby
 class WoPView2 extends WatchUi.View {
 
     private var center_x;
     private var center_y;
     private var _currentWoP;
-    private var _textTop;
     private var _sizeBaby;
     private var _weightBaby;
-    var trimester;
-    var calculator;
-    var stats = new WoPstats();
-    var drawer;
+    private var _trimester;
+    private var calculator;
+    private var drawer;
 
     function initialize(mCalc, mDrawer) {
         drawer = mDrawer;
@@ -27,35 +25,25 @@ class WoPView2 extends WatchUi.View {
         setLayout(Rez.Layouts.SecondPageLayout(dc));
         center_x = dc.getWidth()/2;
         center_y = dc.getHeight()/2;
-        _textTop = findDrawableById("textTop");
         _sizeBaby = findDrawableById("sizeBaby");
         _weightBaby = findDrawableById("weightBaby");
+        (findDrawableById("textTop") as WatchUi.TextArea).setText(WatchUi.loadResource(Rez.Strings.text_top_page2) as String);
     }
 
-    // Called when this View is brought to the foreground. Restore
-    // the state of this View and prepare it to be shown. This includes
-    // loading resources into memory.
-    function onShow() as Void {
+    //! recalculate the values (called on every update, see WoPView)
+    private function refresh() as Void {
         _currentWoP = calculator.getDates();
-        _textTop.setText(WatchUi.loadResource(Rez.Strings.text_top_page2));
-        var week = _currentWoP.get(:wopWeek).toNumber();
-        var data = stats.getStatsforWeek(week) as Array;
+        var data = $.getStats().getStatsforWeek(_currentWoP.get(:wopWeek), _currentWoP.get(:valid)) as Array;
         _sizeBaby.setText(data[1]);
         _weightBaby.setText(data[2]);
-        trimester = _currentWoP.get(:trimester);
+        _trimester = _currentWoP.get(:trimester);
     }
 
     // Update the view
     function onUpdate(dc) as Void {
+        refresh();
         // Call the parent onUpdate function to redraw the layout
         View.onUpdate(dc);
-        drawer.drawStatusCircle(dc, center_x, center_y, trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
+        drawer.drawStatusCircle(dc, center_x, center_y, _trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
     }
-
-    // Called when this View is removed from the screen. Save the
-    // state of this View here. This includes freeing resources from
-    // memory.
-    function onHide() as Void {
-    }
-    
 }
