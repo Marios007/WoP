@@ -76,19 +76,20 @@ Size and weight: https://www.babelli.de/entwicklung-embryo/
 
 ## Supported devices
 
-- Approach® S70
-- D2™ Air X10, Air X15, Mach 1, Mach 1 Pro, Mach 2, Mach 2 Pro
-- Descent™ Mk2, Mk2i, Mk2 S
-- Enduro™ 2, Enduro™ 3
+- Approach® S50, S70, S72
+- D2™ Air, Air X10, Air X15, Mach 1, Mach 1 Pro, Mach 2, Mach 2 Pro
+- Descent™ G2, Mk2, Mk2i, Mk2 S, Mk3, Mk3i
+- Enduro™ 2, 3, 4
 - epix™ (Gen 2), epix™ Pro (Gen 2)
 - fēnix® 6 Pro, 6S Pro, 6X Pro
 - fēnix® 7, 7S, 7X, 7 Pro, 7S Pro, 7X Pro
 - fēnix® 8, 8 Pro, 8 Solar
 - fēnix® 9, 9 Pro, 9 Pro Solar
 - fēnix® E
-- Forerunner® 70, 165, 170, 255, 255s, 265, 265s, 570, 645 Music, 745, 945, 945 LTE, 955, 965, 970
-- MARQ® and MARQ® (Gen 2)
+- Forerunner® 70, 165, 170, 245 Music, 255, 255s, 265, 265s, 570, 645 Music, 745, 945, 945 LTE, 955, 965, 970
+- Instinct® 3 AMOLED
+- MARQ®, MARQ® (Gen 2) and MARQ® (Gen 3)
 - quatix® 6, 7, 8 and tactix® Delta, 7, 8
-- Venu® 2, 2S, 2 Plus, 3, 3S, 4
+- Venu®, Venu® 2, 2S, 2 Plus, 3, 3S, 4, X1
 - vívoactive® 4, 4S, 5, 6
 - Captain Marvel, First Avenger, Darth Vader™, Rey™
