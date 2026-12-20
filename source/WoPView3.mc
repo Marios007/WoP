@@ -9,6 +9,7 @@ class WoPView3 extends WatchUi.View {
     private var center_y;
     private var _currentWoP;
     private var _textSize;
+    private var _textTop;
     private var _trimester;
     private var calculator;
     private var drawer;
@@ -27,7 +28,7 @@ class WoPView3 extends WatchUi.View {
         center_x = dc.getWidth()/2;
         center_y = dc.getHeight()/2;
         _textSize = findDrawableById("textSizeName");
-        (findDrawableById("textTop") as WatchUi.TextArea).setText(WatchUi.loadResource(Rez.Strings.firstLine) as String);
+        _textTop = findDrawableById("textTop");
         _imageRezId = null; // the layout was recreated -> set text and image again
     }
 
@@ -40,6 +41,10 @@ class WoPView3 extends WatchUi.View {
         if (data[4] != _imageRezId) {
             _imageRezId = data[4];
             _textSize.setText(WatchUi.loadResource(data[3]));
+            // weeks 0-3 ("still too small") and the invalid date row are complete
+            // sentences on their own, so "Your baby is the size of" is left out
+            var week = data[0] as Number;
+            _textTop.setText((week < 4 || week == 43) ? "" : WatchUi.loadResource(Rez.Strings.firstLine) as String);
             _image = new WatchUi.Bitmap({:rezId=>data[4], :locX=>center_x, :locY=>center_y});
             var dims = _image.getDimensions();
             _image.setLocation(center_x - (dims[0]/2), center_y - (dims[1]/2));

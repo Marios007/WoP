@@ -3,12 +3,13 @@
     <string id="AppNameAbout">SSW-Widget</string>
     <string id="glance_title" scope="glance">Schwangerschaft</string>
 
-    <string id="menu_name">Menu</string>
+    <string id="menu_name">Einstellungen</string>
     <string id="set_birthday">Geburtstermin ändern</string>
     <string id="set_lmp">Letzte Periode ändern</string>
     <string id="wop_Settings">SSW Einst.</string>
     <string id="trimester2_settings">Start Trimester 2</string>
     <string id="trimester3_settings">Start Trimester 3</string>
+    <string id="about_by">von</string>
     <string id="info">Info</string>
     <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
     <string id="weekFormat" scope="glance">$1$. SSW ($2$W + $3$)</string>
@@ -18,8 +19,8 @@
     <string id="text_countdown1">Noch </string>
     <string id="text_countdown2"> Tage</string>
     <string id="text_countdown3"> Tag</string>
-    <string id="text_wrong_date1">Bitte </string>
-    <string id="text_wrong_date2">plausibles Datum </string>
+    <string id="text_wrong_date1">Bitte</string>
+    <string id="text_wrong_date2">plausibles Datum</string>
     <string id="text_wrong_date3">einstellen</string>
     <string id="trimester1">1. Trimester</string>
     <string id="trimester2">2. Trimester</string>
@@ -53,24 +54,24 @@
     <string id="group3Title">Letzte Periode</string>
     <string id="group3Description">Datum der letzten Periode einstellen</string>
     <string id="group2Title">Einstellung Woche</string>
-    <string id="group2Description">Trimester und SSW Einstellungen</string>
+    <string id="group2Description">Trimester- und SSW-Einstellungen</string>
     <string id="SettingsAreaTitle">Zählweise</string>
     <string id="SettingsArea0">Angefangene Woche (6W+3 = 7. SSW)</string>
     <string id="SettingsArea1">Vollendete Wochen (6W+3 = 6. SSW)</string>
     <string id="SettingsArea0Text">Zählt die laufende Woche: 6 Wochen + 3 Tage wird als 7. SSW angezeigt (üblich in Deutschland und Österreich)</string>
     <string id="SettingsArea1Text">Zählt nur vollendete Wochen: 6 Wochen + 3 Tage wird als 6. SSW angezeigt (üblich im englischsprachigen Raum)</string>
-    <string id="SettingsTri2">Beginn 2.Trimester</string>
-    <string id="SettingsTri3">Beginn 3.Trimester</string>
+    <string id="SettingsTri2">Beginn 2. Trimester</string>
+    <string id="SettingsTri3">Beginn 3. Trimester</string>
 
     <!-- SecondPage --> 
-    <string id="text_top_page2">Größe und Gewicht </string>
+    <string id="text_top_page2">Größe und Gewicht</string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Das Baby ist jetzt so groß wie</string>
-    <string id="size0">noch zu klein</string>
-    <string id="size1">noch zu klein</string>
-    <string id="size2">noch zu klein</string>
-    <string id="size3">noch zu klein</string>
+    <string id="size0">Baby noch zu klein</string>
+    <string id="size1">Baby noch zu klein</string>
+    <string id="size2">Baby noch zu klein</string>
+    <string id="size3">Baby noch zu klein</string>
     <string id="size4">ein Mohnkorn</string>
     <string id="size5">ein Sesamsamen</string>
     <string id="size6">ein Maiskorn</string>
@@ -110,7 +111,7 @@
     <string id="size40">eine große Wassermelone</string>
     <string id="size41">eine große Wassermelone</string>
     <string id="size42">eine große Wassermelone</string>
-    <string id="size43">Bitte ein valides Datum einstellen</string>
+    <string id="size43">Bitte ein gültiges Datum einstellen</string>
 
 
 
@@ -129,8 +130,8 @@
 
     <!-- countdown / overdue on the main page -->
     <string id="text_due_today">Heute ist ET!</string>
-    <string id="text_overdue_days"> Tage über ET</string>
-    <string id="text_overdue_day"> Tag über ET</string>
+    <string id="text_overdue_days">$1$ Tage über ET</string>
+    <string id="text_overdue_day">$1$ Tag über ET</string>
 
     <!-- glance countdown, $1$ = number of days -->
     <string id="glance_left" scope="glance">noch $1$ Tage</string>

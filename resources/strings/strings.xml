@@ -10,6 +10,7 @@
     <string id="trimester2_settings">Start Trimester 2</string>
     <string id="trimester3_settings">Start Trimester 3</string>
     <string id="info">About</string>
+    <string id="about_by">by</string>
     <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
     <string id="weekFormat" scope="glance">Week $1$ ($2$w $3$d)</string>
     <string id="text_top">Current week</string>
@@ -18,7 +19,7 @@
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> days remaining</string>
     <string id="text_countdown3"> day remaining</string>
-    <string id="text_wrong_date1">Please </string>
+    <string id="text_wrong_date1">Please</string>
     <string id="text_wrong_date2">set a valid</string>
     <string id="text_wrong_date3">due date</string>
     <string id="trimester1">1st trimester</string>
@@ -63,14 +64,14 @@
     <string id="SettingsTri3">Beginning of 3rd trimester</string>
 
     <!-- SecondPage --> 
-    <string id="text_top_page2">Current size/weight </string>
+    <string id="text_top_page2">Current size/weight</string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Your baby is the size of</string>
-    <string id="size0">still too small</string>
-    <string id="size1">still too small</string>
-    <string id="size2">still too small</string>
-    <string id="size3">still too small</string>
+    <string id="size0">Baby still too small</string>
+    <string id="size1">Baby still too small</string>
+    <string id="size2">Baby still too small</string>
+    <string id="size3">Baby still too small</string>
     <string id="size4">a poppy seed</string>
     <string id="size5">a sesame seed</string>
     <string id="size6">a corn kernel</string>
@@ -94,23 +95,23 @@
     <string id="size24">a cucumber</string>
     <string id="size25">a red cabbage</string>
     <string id="size26">a honeydew melon</string>
-    <string id="size27">a chinese cabbage</string>
+    <string id="size27">a Chinese cabbage</string>
     <string id="size28">a pineapple</string>
     <string id="size29">a leek stalk</string>
     <string id="size30">a yam bean</string>
     <string id="size31">a plantain</string>
     <string id="size32">a large radish</string>
-    <string id="size33">a swiss chard</string> 
+    <string id="size33">a Swiss chard</string>
     <string id="size34">a yam root</string>
     <string id="size35">a winter melon</string>
-    <string id="size36">a celery stalk</string> 
+    <string id="size36">a celery stalk</string>
     <string id="size37">a jackfruit</string>
-    <string id="size38">a rhubarb stalk</string> <!-- fehlt -->
+    <string id="size38">a rhubarb stalk</string>
     <string id="size39">a pumpkin</string>
     <string id="size40">a large watermelon</string>
     <string id="size41">a large watermelon</string>
     <string id="size42">a large watermelon</string>
-    <string id="size43">Please set a correct due date</string>
+    <string id="size43">Please set a valid due date</string>
 
 
     <!-- setup wizard -->
@@ -128,8 +129,8 @@
 
     <!-- countdown / overdue on the main page -->
     <string id="text_due_today">Due date is today!</string>
-    <string id="text_overdue_days"> days overdue</string>
-    <string id="text_overdue_day"> day overdue</string>
+    <string id="text_overdue_days">$1$ days overdue</string>
+    <string id="text_overdue_day">$1$ day overdue</string>
 
     <!-- glance countdown, $1$ = number of days -->
     <string id="glance_left" scope="glance">$1$ days left</string>
@@ -173,7 +174,7 @@
     <string id="bornBeforeDue1">1 day early</string>
     <string id="bornOnDue">on the due date</string>
     <string id="groupBabyTitle">Baby</string>
-    <string id="groupBabyDescription">Name of your baby (also during the pregnancy) and the birth: afterwards the widget shows the age of your baby</string>
+    <string id="groupBabyDescription">Your baby's name (can be set during pregnancy) and birth date: afterwards the widget shows your baby's age</string>
     <string id="SettingsBornTitle">Baby is born</string>
     <!-- baby name; $1$ = name -->
     <string id="babyName">Baby's name</string>

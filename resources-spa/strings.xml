@@ -9,6 +9,7 @@
     <string id="wop_Settings">Ajustes SG</string>
     <string id="trimester2_settings">Inicio del trimestre 2</string>
     <string id="trimester3_settings">Inicio del trimestre 3</string>
+    <string id="about_by">por</string>
     <string id="info">Acerca de</string>
     <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
     <string id="weekFormat" scope="glance">$1$.ª SG ($2$S + $3$)</string>
@@ -18,12 +19,12 @@
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> días restantes</string>
     <string id="text_countdown3"> día restante</string>
-    <string id="text_wrong_date1">Por favor </string>
-    <string id="text_wrong_date2">indica una fecha </string>
+    <string id="text_wrong_date1">Por favor</string>
+    <string id="text_wrong_date2">indica una fecha</string>
     <string id="text_wrong_date3">válida</string>
-    <string id="trimester1">1º trimestre</string>
-    <string id="trimester2">2º trimestre</string>
-    <string id="trimester3">3º trimestre</string>
+    <string id="trimester1">1.er trimestre</string>
+    <string id="trimester2">2.º trimestre</string>
+    <string id="trimester3">3.er trimestre</string>
 
 
     <!-- Date picker -->
@@ -55,22 +56,22 @@
     <string id="group2Title">Ajustes de semana</string>
     <string id="group2Description">Trimestre y ajustes SG</string>
     <string id="SettingsAreaTitle">Ajuste SG</string>
-    <string id="SettingsArea0">Semana empezada (6S+3 = 7.ª SG)</string>
+    <string id="SettingsArea0">Semana en curso (6S+3 = 7.ª SG)</string>
     <string id="SettingsArea1">Semanas completas (6S+3 = 6.ª SG)</string>
     <string id="SettingsArea0Text">Cuenta la semana en curso: 6 semanas + 3 días se muestra como 7.ª SG</string>
     <string id="SettingsArea1Text">Solo cuenta semanas completas: 6 semanas + 3 días se muestra como 6.ª SG</string>
     <string id="SettingsTri2">Inicio del 2.º trimestre</string>
-    <string id="SettingsTri3">Inicio del 3.º trimestre</string>
+    <string id="SettingsTri3">Inicio del 3.er trimestre</string>
 
     <!-- SecondPage -->
-    <string id="text_top_page2">Tamaño/peso actual </string>
+    <string id="text_top_page2">Tamaño/peso actuales</string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Tu bebé ahora tiene el tamaño de</string>
-    <string id="size0">aún muy pequeño</string>
-    <string id="size1">aún muy pequeño</string>
-    <string id="size2">aún muy pequeño</string>
-    <string id="size3">aún muy pequeño</string>
+    <string id="size0">Bebé aún muy pequeño</string>
+    <string id="size1">Bebé aún muy pequeño</string>
+    <string id="size2">Bebé aún muy pequeño</string>
+    <string id="size3">Bebé aún muy pequeño</string>
     <string id="size4">una semilla de amapola</string>
     <string id="size5">una semilla de sésamo</string>
     <string id="size6">un grano de maíz</string>
@@ -110,7 +111,7 @@
     <string id="size40">una sandía grande</string>
     <string id="size41">una sandía grande</string>
     <string id="size42">una sandía grande</string>
-    <string id="size43">Introduce una fecha correcta</string>
+    <string id="size43">Introduce una fecha válida</string>
 
 
     <!-- setup wizard -->
@@ -128,8 +129,8 @@
 
     <!-- countdown / overdue on the main page -->
     <string id="text_due_today">¡Hoy es la fecha prevista!</string>
-    <string id="text_overdue_days"> días de retraso</string>
-    <string id="text_overdue_day"> día de retraso</string>
+    <string id="text_overdue_days">$1$ días de retraso</string>
+    <string id="text_overdue_day">$1$ día de retraso</string>
 
     <!-- glance countdown, $1$ = number of days -->
     <string id="glance_left" scope="glance">faltan $1$ días</string>

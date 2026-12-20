@@ -9,6 +9,7 @@
     <string id="wop_Settings">孕周设置</string>
     <string id="trimester2_settings">孕中期开始</string>
     <string id="trimester3_settings">孕晚期开始</string>
+    <string id="about_by">作者</string>
     <string id="info">关于</string>
     <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
     <string id="weekFormat" scope="glance">孕$1$周 ($2$周+$3$天)</string>
@@ -67,10 +68,10 @@
 
     <!-- ThirdPage -->
     <string id="firstLine">宝宝现在的大小像</string>
-    <string id="size0">还太小</string>
-    <string id="size1">还太小</string>
-    <string id="size2">还太小</string>
-    <string id="size3">还太小</string>
+    <string id="size0">宝宝还太小</string>
+    <string id="size1">宝宝还太小</string>
+    <string id="size2">宝宝还太小</string>
+    <string id="size3">宝宝还太小</string>
     <string id="size4">一粒罂粟籽</string>
     <string id="size5">一粒芝麻</string>
     <string id="size6">一粒玉米粒</string>
@@ -103,9 +104,9 @@
     <string id="size33">一棵莙荙菜</string> 
     <string id="size34">一根山药</string>
     <string id="size35">一个冬瓜</string>
-    <string id="size36">一棵芹菜</string> 
+    <string id="size36">一棵芹菜</string>
     <string id="size37">一个菠萝蜜</string>
-    <string id="size38">一根大黄</string> <!-- fehlt -->
+    <string id="size38">一根大黄</string>
     <string id="size39">一个南瓜</string>
     <string id="size40">一个大西瓜</string>
     <string id="size41">一个大西瓜</string>
@@ -128,8 +129,8 @@
 
     <!-- countdown / overdue on the main page -->
     <string id="text_due_today">今天是预产期！</string>
-    <string id="text_overdue_days"> 天 已过预产期</string>
-    <string id="text_overdue_day"> 天 已过预产期</string>
+    <string id="text_overdue_days">已过预产期 $1$ 天</string>
+    <string id="text_overdue_day">已过预产期 $1$ 天</string>
 
     <!-- glance countdown, $1$ = number of days -->
     <string id="glance_left" scope="glance">还有 $1$ 天</string>

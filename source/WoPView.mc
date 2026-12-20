@@ -122,9 +122,9 @@ class WoPView extends WatchUi.View {
         } else if (days == 0) {
             return _strDueToday;
         } else if (days == -1) {
-            return (-days) + _strOverdueDay;
+            return Lang.format(_strOverdueDay, [-days]);
         }
-        return (-days) + _strOverdueDays;
+        return Lang.format(_strOverdueDays, [-days]);
     }
 
     // Update the view

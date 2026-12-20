@@ -7,13 +7,14 @@ const APP_VERSION = "3.1";
 
 class AboutView extends WatchUi.View {
 
-  var aboutTitle, aboutVersion, hfx, spacing;
+  var aboutTitle, aboutVersion, aboutBy, hfx, spacing;
 
   function initialize() {
     spacing = System.getDeviceSettings().screenHeight < 160 ? 1.1 : 1.3;
 
     aboutTitle = WatchUi.loadResource(Rez.Strings.AppNameAbout);
     aboutVersion = APP_VERSION;
+    aboutBy = WatchUi.loadResource(Rez.Strings.about_by);
     hfx = Gfx.getFontHeight(Gfx.FONT_XTINY) * spacing;
     View.initialize();
   }
@@ -26,7 +27,7 @@ class AboutView extends WatchUi.View {
     write(dc, aboutTitle, Gfx.COLOR_WHITE, Gfx.FONT_MEDIUM, posY - titleHeight);
     write(dc, aboutVersion, Gfx.COLOR_WHITE, Gfx.FONT_XTINY, posY);
     posY += hfx;
-    write(dc, "by", Gfx.COLOR_DK_GRAY, Gfx.FONT_XTINY, posY);
+    write(dc, aboutBy, Gfx.COLOR_DK_GRAY, Gfx.FONT_XTINY, posY);
     posY += hfx;
     write(dc, "wop.garmin@outlook.com", Gfx.COLOR_WHITE, Gfx.FONT_XTINY, posY);
   }
