@@ -1,8 +1,11 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-//! number of pages: 0 = week/trimester, 1 = size/weight, 2 = size comparison
-const PAGE_COUNT = 3;
+//! number of pages: pregnancy 0 = week/trimester, 1 = size/weight, 2 = size comparison;
+//! baby mode 0 = age, 1 = birth
+function pageCount() as Number {
+    return $.isBorn() ? 2 : 3;
+}
 
 //! the main pages: a ViewLoop with page indicator where available (API 3.4+),
 //! otherwise the pages are pushed onto the view stack one after another
@@ -16,12 +19,25 @@ function getMainViews(calc, drawer) as Array {
     return $.createPage(0, calc, drawer, null);
 }
 
+//! replace the current pages by freshly built main pages (after switching between
+//! pregnancy and baby mode)
+//! @param pops number of views on top of the main pages to close first
+function restartMainViews(calc, drawer, pops as Number) as Void {
+    for (var i = 0; i < pops; i++) {
+        WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
+    }
+    var views = $.getMainViews(calc, drawer);
+    WatchUi.switchToView(views[0] as View, views[1] as BehaviorDelegate, WatchUi.SLIDE_IMMEDIATE);
+}
+
 //! create the view and its delegate for the given page
 //! @param loop weak reference to the ViewLoop, null if pages are pushed
 //! @return [View, WoPPageDelegate]
 function createPage(page as Number, calc, drawer, loop as WeakReference?) as Array {
     var view;
-    if (page == 0) {
+    if ($.isBorn()) {
+        view = (page == 0) ? new BabyView(calc, drawer) : new BirthView(calc, drawer);
+    } else if (page == 0) {
         view = new WoPView(calc, drawer);
     } else if (page == 1) {
         view = new WoPView2(calc, drawer);
@@ -49,7 +65,7 @@ class WoPPageFactory extends WatchUi.ViewLoopFactory {
     }
 
     function getSize() as Number {
-        return PAGE_COUNT;
+        return $.pageCount();
     }
 
     function getView(page as Number) {
@@ -105,13 +121,15 @@ class WoPPageDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onMenu() as Boolean {
-        WatchUi.pushView(new MenuSettingsView(), new $.Menu2Delegate(_calc, _drawer), WatchUi.SLIDE_LEFT);
+        // without ViewLoop the pages below this one have to be closed when the mode changes
+        var pagesBelow = (_loop != null) ? 0 : _page;
+        WatchUi.pushView(new MenuSettingsView(), new $.Menu2Delegate(_calc, _drawer, pagesBelow), WatchUi.SLIDE_LEFT);
         return true;
     }
 
     //! push the next page, if there is one
     private function showNextPage() as Boolean {
-        if (_page >= PAGE_COUNT - 1) {
+        if (_page >= $.pageCount() - 1) {
             return false;
         }
         var next = $.createPage(_page + 1, _calc, _drawer, null);

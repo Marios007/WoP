@@ -32,19 +32,15 @@ class DatePickerDelegate extends WatchUi.PickerDelegate {
     }
 
     //! Handle a confirm event from the picker
-    //! @param values The values chosen in the picker: [month resource id, separator, day, separator, year]
-    //!               in English, [day, separator, month resource id, separator, year] otherwise
+    //! @param values The values chosen in the picker, column order see dateColumns()
     //! @return true if handled, false otherwise
     public function onAccept(values) as Boolean {
-        var monthFirst = $.isMonthFirst();
-        var month = $.monthIds().indexOf(values[monthFirst ? 0 : 2]) + 1; // 0 if not found
-        var day = values[monthFirst ? 2 : 0];
-        var year = values[4];
-        if (month > 0 && day != null && year != null) {
+        var date = $.pickedDate(values);
+        if (date != null) {
             if (_mode == :lmp) {
-                $.setDatesFromLmp(day, month, year);
+                $.setDatesFromLmp(date[0], date[1], date[2]);
             } else {
-                $.setDatesFromDue(day, month, year);
+                $.setDatesFromDue(date[0], date[1], date[2]);
             }
             Properties.setValue("dateSet", 1);
         }
@@ -56,4 +52,18 @@ class DatePickerDelegate extends WatchUi.PickerDelegate {
         }
         return true;
     }
+}
+
+//! the date chosen in a DatePicker
+//! @param values day, month resource id and year with separators, column order see dateColumns()
+//! @return [day, month, year], null if a value is missing
+function pickedDate(values as Array) as Array? {
+    var columns = $.dateColumns();
+    var month = $.monthIds().indexOf(values[columns[1]]) + 1; // 0 if not found
+    var day = values[columns[0]];
+    var year = values[columns[2]];
+    if (month > 0 && day != null && year != null) {
+        return [day, month, year];
+    }
+    return null;
 }

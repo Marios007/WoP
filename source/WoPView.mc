@@ -24,13 +24,14 @@ class WoPView extends WatchUi.View {
     private var _strOverdueDays;
     private var _strOverdueDay;
     private var _strWeekFormat;
-    private var _strFirst;
-    private var _strSecond;
-    private var _strThird;
-    private var _strTrimester;
+    private var _strTri1;
+    private var _strTri2;
+    private var _strTri3;
     private var _strWrongDate1;
     private var _strWrongDate2;
     private var _strWrongDate3;
+    private var _strBornQuestion;
+    private var _strBornMenuHint;
 
     function initialize(mCalc, mDrawer) {
         drawer = mDrawer;
@@ -56,13 +57,14 @@ class WoPView extends WatchUi.View {
         _strOverdueDays = WatchUi.loadResource(Rez.Strings.text_overdue_days);
         _strOverdueDay = WatchUi.loadResource(Rez.Strings.text_overdue_day);
         _strWeekFormat = WatchUi.loadResource(Rez.Strings.weekFormat);
-        _strFirst      = WatchUi.loadResource(Rez.Strings.first);
-        _strSecond     = WatchUi.loadResource(Rez.Strings.second);
-        _strThird      = WatchUi.loadResource(Rez.Strings.third);
-        _strTrimester  = WatchUi.loadResource(Rez.Strings.trimester);
+        _strTri1       = WatchUi.loadResource(Rez.Strings.trimester1);
+        _strTri2       = WatchUi.loadResource(Rez.Strings.trimester2);
+        _strTri3       = WatchUi.loadResource(Rez.Strings.trimester3);
         _strWrongDate1 = WatchUi.loadResource(Rez.Strings.text_wrong_date1);
         _strWrongDate2 = WatchUi.loadResource(Rez.Strings.text_wrong_date2);
         _strWrongDate3 = WatchUi.loadResource(Rez.Strings.text_wrong_date3);
+        _strBornQuestion = WatchUi.loadResource(Rez.Strings.bornQuestion);
+        _strBornMenuHint = WatchUi.loadResource(Rez.Strings.bornMenuHint);
     }
 
     //! recalculate all values and set the texts; called on every update so that
@@ -84,22 +86,29 @@ class WoPView extends WatchUi.View {
         switch (_trimester){
             case 1:
                 _trimesterLabel.setColor($.TRI1_COLOR);
-                _trimesterLabel.setText(_trimester + _strFirst + _strTrimester);
+                _trimesterLabel.setText(_strTri1);
                 break;
             case 2:
                 _trimesterLabel.setColor($.TRI2_COLOR);
-                _trimesterLabel.setText(_trimester + _strSecond + _strTrimester);
+                _trimesterLabel.setText(_strTri2);
                 break;
             case 3:
                 _trimesterLabel.setColor($.TRI3_COLOR);
-                _trimesterLabel.setText(_trimester + _strThird + _strTrimester);
+                _trimesterLabel.setText(_strTri3);
                 break;
             case 0 :
                 _trimesterLabel.setColor(Graphics.COLOR_WHITE);
                 _textTop.setText("");
-                _currentWoPLabel.setText(_strWrongDate1);
-                _trimesterLabel.setText(_strWrongDate2);
-                _countdownDaysLabel.setText(_strWrongDate3);
+                if (_currentWoP.get(:countdown) < 0 && Properties.getValue("dateSet") == 1) {
+                    // more than 2 weeks past the due date: the baby is most likely here
+                    _currentWoPLabel.setText(_strBornQuestion);
+                    _trimesterLabel.setText("");
+                    _countdownDaysLabel.setText(_strBornMenuHint);
+                } else {
+                    _currentWoPLabel.setText(_strWrongDate1);
+                    _trimesterLabel.setText(_strWrongDate2);
+                    _countdownDaysLabel.setText(_strWrongDate3);
+                }
                 break;
         }
     }

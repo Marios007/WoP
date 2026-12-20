@@ -21,10 +21,9 @@
     <string id="text_wrong_date1">Veuillez </string>
     <string id="text_wrong_date2">indiquer une date </string>
     <string id="text_wrong_date3">valide</string>
-    <string id="first">er</string>
-    <string id="second">e</string>
-    <string id="third">e</string>
-    <string id="trimester"> trimestre</string>
+    <string id="trimester1">1er trimestre</string>
+    <string id="trimester2">2e trimestre</string>
+    <string id="trimester3">3e trimestre</string>
 
 
     <!-- Date picker -->
@@ -139,4 +138,58 @@
     <string id="glance_over" scope="glance">J+$1$</string>
     <string id="glance_over1" scope="glance">J+1</string>
     <string id="glance_invalid" scope="glance">Vérifier la date</string>
+
+    <!-- baby mode (after the birth) -->
+    <string id="menu_born">Bébé est arrivé !</string>
+    <string id="birthDate">Naissance</string>
+    <string id="backToPregnancy">Retour à la grossesse</string>
+    <string id="newPregnancy">Nouvelle grossesse</string>
+    <string id="newPregnancyYes">Oui, recommencer</string>
+    <string id="newPregnancyYesSub">naissance et prénom effacés</string>
+    <string id="newPregnancyCancel">Annuler</string>
+    <string id="bornQuestion">Ton bébé est-il là ?</string>
+    <string id="bornYes">Oui !</string>
+    <string id="bornYesSub">saisir la date de naissance</string>
+    <string id="bornNotYet">Pas encore</string>
+    <string id="bornNotYetSub">redemander demain</string>
+    <string id="bornMenuHint">Va dans le menu</string>
+    <string id="babyTop">Ton bébé a</string>
+    <!-- $1$ = number of days; babyToday: $1$ = e.g. "3 months" -->
+    <string id="babyDaysOld">$1$ jours</string>
+    <string id="babyDayOld">1 jour</string>
+    <string id="babyToday">$1$ aujourd'hui !</string>
+    <string id="unitDay">jour</string>
+    <string id="unitDays">jours</string>
+    <string id="unitWeek">semaine</string>
+    <string id="unitWeeks">semaines</string>
+    <string id="unitMonth">mois</string>
+    <string id="unitMonths">mois</string>
+    <string id="unitYear">an</string>
+    <string id="unitYears">ans</string>
+    <string id="bornOn">Date de naissance</string>
+    <string id="bornAfterDue">$1$ jours de retard</string>
+    <string id="bornAfterDue1">1 jour de retard</string>
+    <string id="bornBeforeDue">$1$ jours d'avance</string>
+    <string id="bornBeforeDue1">1 jour d'avance</string>
+    <string id="bornOnDue">pile le jour J</string>
+    <string id="groupBabyTitle">Bébé</string>
+    <string id="groupBabyDescription">Prénom de ton bébé (déjà pendant la grossesse) et naissance : ensuite le widget affiche l'âge de ton bébé</string>
+    <string id="SettingsBornTitle">Bébé est né</string>
+    <!-- baby name; $1$ = name -->
+    <string id="babyName">Prénom du bébé</string>
+    <string id="nameNotSet">non défini</string>
+    <string id="nameTitle">Prénom</string>
+    <string id="nameEnter">Saisir le prénom</string>
+    <string id="nameEnterSub">sur la montre</string>
+    <string id="nameLater">Plus tard</string>
+    <string id="nameLaterSub">ou dans l'app Connect IQ</string>
+    <string id="nameInApp">Saisis le prénom dans l'app Connect IQ sur ton téléphone</string>
+    <string id="babyTopName">$1$ a</string>
+    <string id="bornOnName">Naissance de $1$</string>
+    <string id="welcomeName">Bienvenue $1$ !</string>
+    <!-- baby mode glance: $1$ = days; age: $1$ weeks $2$ days / $3$ months $4$ days -->
+    <string id="glance_baby" scope="glance">Bébé</string>
+    <string id="glance_babyDays" scope="glance">$1$ jours</string>
+    <string id="glance_babyDay1" scope="glance">1 jour</string>
+    <string id="glance_babyAge" scope="glance">$1$s $2$j / $3$m $4$j</string>
 </strings>

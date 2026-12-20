@@ -124,6 +124,55 @@ class WoPcalcDates {
         return _weeksDict;
     }
 
+    //! birth date as UTC midnight of the stored calendar day (day clamped to the month length)
+    function getBirthDate() as Time.Moment {
+        return monthDay(Properties.getValue("birthYear"), Properties.getValue("birthMonth"), Properties.getValue("birthDay"), 0);
+    }
+
+    //! the n-th month anniversary of y-m-d as UTC midnight; the day is clamped to the
+    //! length of the target month (born on Jan 31 -> Feb 28 is one month)
+    private function monthDay(y, m, d, n) as Time.Moment {
+        m += n - 1;
+        y += m / 12;
+        m = m % 12 + 1;
+        var max = $.daysInMonth(m, y);
+        return Gregorian.moment({:year => y, :month => m, :day => (d > max) ? max : d, :hour => 0});
+    }
+
+    //! age of the baby in baby mode
+    //! :days       days since the birth (0 on the day of birth and for a date in the future)
+    //! :weeks / :weekDays    completed weeks and the days on top
+    //! :months / :monthDays  completed calendar months and the days on top
+    //! :fraction   share of the current year of life (0..1) for the ring and the glance bar
+    function getBabyAge() {
+        var y = Properties.getValue("birthYear");
+        var m = Properties.getValue("birthMonth");
+        var d = Properties.getValue("birthDay");
+        var today = getToday();
+        var days = daysBetween(monthDay(y, m, d, 0), today);
+        var months = 0;
+        var monthDays = 0;
+        var monthLength = 30;
+        if (days > 0) {
+            var t = Gregorian.utcInfo(today, Time.FORMAT_SHORT);
+            months = (t.year - y) * 12 + t.month - m;
+            var last = monthDay(y, m, d, months);
+            if (last.value() > today.value()) {
+                months--;
+                last = monthDay(y, m, d, months);
+            }
+            monthDays = daysBetween(last, today);
+            monthLength = daysBetween(last, monthDay(y, m, d, months + 1));
+        } else {
+            days = 0;
+        }
+        return {
+            :days => days, :weeks => days / 7, :weekDays => days % 7,
+            :months => months, :monthDays => monthDays,
+            :fraction => ((months % 12) + monthDays.toFloat() / monthLength) / 12
+        };
+    }
+
     // return the trimester according to the started week (SSW numbering);
     // overdue weeks still belong to the 3rd trimester
     function getTrimester(week) {
@@ -137,6 +186,22 @@ class WoPcalcDates {
         var weekAsAngle = (90-week*9)%360;
         return weekAsAngle;
     }
+}
+
+//! true after the birth was entered (watch menu, question at the due date or phone app)
+(:glance)
+function isBorn() as Lang.Boolean {
+    return Properties.getValue("born") == true;
+}
+
+//! name of the baby (watch menu or phone app, also during the pregnancy), null if not set
+(:glance)
+function babyName() as Lang.String? {
+    var name = Properties.getValue("babyName");
+    if (name instanceof Lang.String && name.length() > 0) {
+        return name;
+    }
+    return null;
 }
 
 //! week line from the localized pattern Rez.Strings.weekFormat, e.g. "Week 30 (29w 3d)"

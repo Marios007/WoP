@@ -3,16 +3,28 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 import Toybox.Application.Properties;
 
-//! Settings menu; the items are created once, onShow only refreshes the sub labels
+//! Settings menu; the items are created once, onShow only refreshes the sub labels.
+//! In baby mode only the birth date, the name, the way back to the pregnancy, a new pregnancy and the info are offered.
 class MenuSettingsView extends WatchUi.Menu2 {
 
     function initialize() {
         Menu2.initialize({:title=>new $.DrawableMenuTitle(Rez.Strings.menu_name)});
+        if ($.isBorn()) {
+            addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.birthDate), null, "birth", null));
+            addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.babyName), null, "name", null));
+            addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.backToPregnancy), null, "pregnancy", null));
+            addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.newPregnancy), null, "newPregnancy", null));
+            addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.info), null, "info", null));
+            updateSubLabels();
+            return;
+        }
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.set_birthday), null, "birthday", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.set_lmp), null, "lmp", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.wop_Settings), null, "settings", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.trimester2_settings), null, "triSetting2", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.trimester3_settings), null, "triSetting3", null));
+        addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.babyName), null, "name", null));
+        addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.menu_born), null, "birth", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.setupRestart), null, "setup", null));
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.info), null, "info", null));
         updateSubLabels();
@@ -24,6 +36,12 @@ class MenuSettingsView extends WatchUi.Menu2 {
 
     //! show the current values below the menu entries
     private function updateSubLabels() as Void {
+        var name = $.babyName();
+        setSubLabel("name", (name != null) ? name : WatchUi.loadResource(Rez.Strings.nameNotSet) as String);
+        if ($.isBorn()) {
+            setSubLabel("birth", $.formatDate(Properties.getValue("birthDay"), Properties.getValue("birthMonth"), Properties.getValue("birthYear")));
+            return;
+        }
         setSubLabel("birthday", $.formatDate(Properties.getValue("day"), Properties.getValue("month"), Properties.getValue("year")));
         setSubLabel("lmp", $.formatDate(Properties.getValue("lmpDay"), Properties.getValue("lmpMonth"), Properties.getValue("lmpYear")));
         var weekText = (Properties.getValue("weekSetting") == 1) ? Rez.Strings.SettingsArea0 : Rez.Strings.SettingsArea1;
@@ -48,13 +66,16 @@ class Menu2Delegate extends WatchUi.Menu2InputDelegate {
 
     private var _calc;
     private var _drawer;
+    private var _pagesBelow as Number;
 
     //! Constructor
     //! @param calc, drawer shared with the main pages, needed by the setup summary
-    public function initialize(calc, drawer) {
+    //! @param pagesBelow pushed pages below the menu's page (no ViewLoop), closed when the mode changes
+    public function initialize(calc, drawer, pagesBelow as Number) {
         Menu2InputDelegate.initialize();
         _calc = calc;
         _drawer = drawer;
+        _pagesBelow = pagesBelow;
     }
 
     //! Handle an item being selected
@@ -69,6 +90,19 @@ class Menu2Delegate extends WatchUi.Menu2InputDelegate {
         }
         else if (id.equals("settings")) {
             $.pushWeekMenu();
+        }
+        else if (id.equals("birth")) {
+            new BornFlow(_calc, _drawer, false, _pagesBelow).showPicker(true);
+        }
+        else if (id.equals("name")) {
+            $.editBabyName(false);
+        }
+        else if (id.equals("pregnancy")) {
+            Properties.setValue("born", false);
+            $.restartMainViews(_calc, _drawer, 1 + _pagesBelow);
+        }
+        else if (id.equals("newPregnancy")) {
+            WatchUi.pushView(new NewPregnancyMenu(), new NewPregnancyDelegate(_calc, _drawer, _pagesBelow), WatchUi.SLIDE_LEFT);
         }
         else if (id.equals("setup")) {
             new SetupFlow(_calc, _drawer, false).start();

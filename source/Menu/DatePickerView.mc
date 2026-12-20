@@ -17,23 +17,33 @@ function monthIds() as Array {
 }
 
 //! order of the date picker columns: English month - day - year (US order),
-//! all other languages day - month - year
-function isMonthFirst() as Boolean {
-    return System.getDeviceSettings().systemLanguage == System.LANGUAGE_ENG;
+//! Chinese year - month - day, all other languages day - month - year
+//! @return indexes of [day, month, year] in the picker pattern
+function dateColumns() as Array<Number> {
+    var lang = System.getDeviceSettings().systemLanguage;
+    if (lang == System.LANGUAGE_ENG) {
+        return [2, 0, 4];
+    }
+    if (lang == System.LANGUAGE_CHS) {
+        return [4, 2, 0];
+    }
+    return [0, 2, 4];
 }
 
 class DatePicker extends WatchUi.Picker {
 
     //! Constructor
-    //! @param mode :dueDate to pick the date of birth, :lmp to pick the last period
+    //! @param mode :dueDate to pick the due date, :lmp to pick the last period,
+    //!             :birth to pick the day the baby was born
     public function initialize(mode as Symbol) {
         var titleText = (mode == :lmp) ? $.Rez.Strings.lmpPickerTitle : $.Rez.Strings.datePickerTitle;
         // year range relative to today: a pregnancy spans at most ~10 months,
         // so the last period lies in this or last year, the due date in last (overdue),
-        // this or next year
-        var thisYear = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year;
+        // this or next year; the birth lies in the past (a few years for later corrections)
+        var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        var thisYear = now.year;
         var yearStart = thisYear - 1;
-        var yearStop = (mode == :lmp) ? thisYear : thisYear + 1;
+        var yearStop = (mode == :dueDate) ? thisYear + 1 : thisYear;
         var title = new WatchUi.Text({:text=>titleText, :locX=>WatchUi.LAYOUT_HALIGN_CENTER,
             :locY=>WatchUi.LAYOUT_VALIGN_BOTTOM,:font=>Graphics.FONT_SYSTEM_TINY, :color=>Graphics.COLOR_WHITE});
         var separator = new WatchUi.Text({:text=>$.Rez.Strings.dateSeparator, :locX=>WatchUi.LAYOUT_HALIGN_CENTER,
@@ -41,7 +51,20 @@ class DatePicker extends WatchUi.Picker {
 
         //preselect the currently stored date
         var day; var month; var year;
-        if (mode == :lmp) {
+        if (mode == :birth) {
+            titleText = $.Rez.Strings.birthDate;
+            yearStart = thisYear - 3;
+            if ($.isBorn()) {
+                day = Properties.getValue("birthDay");
+                month = Properties.getValue("birthMonth");
+                year = Properties.getValue("birthYear");
+            } else {
+                // not entered yet: most likely today
+                day = now.day;
+                month = now.month;
+                year = thisYear;
+            }
+        } else if (mode == :lmp) {
             day = Properties.getValue("lmpDay");
             month = Properties.getValue("lmpMonth");
             year = Properties.getValue("lmpYear");
@@ -57,15 +80,15 @@ class DatePicker extends WatchUi.Picker {
         var monthFactory = new $.WordFactory($.monthIds(), {:font=>Graphics.FONT_SYSTEM_TINY});
         var dayFactory = new $.NumberFactory(1, 31, 1, {:font=>Graphics.FONT_NUMBER_MEDIUM});
         var yearFactory = new $.NumberFactory(yearStart, yearStop, 1, {:font=>Graphics.FONT_SYSTEM_TINY});
-        var pattern;
-        var defaults;
-        if ($.isMonthFirst()) {
-            pattern = [monthFactory, separator, dayFactory, separator, yearFactory];
-            defaults = [month - 1, 0, day - 1, 0, yearIndex];
-        } else {
-            pattern = [dayFactory, separator, monthFactory, separator, yearFactory];
-            defaults = [day - 1, 0, month - 1, 0, yearIndex];
-        }
+        var columns = $.dateColumns();
+        var pattern = [separator, separator, separator, separator, separator];
+        var defaults = [0, 0, 0, 0, 0];
+        pattern[columns[0]] = dayFactory;
+        pattern[columns[1]] = monthFactory;
+        pattern[columns[2]] = yearFactory;
+        defaults[columns[0]] = day - 1;
+        defaults[columns[1]] = month - 1;
+        defaults[columns[2]] = yearIndex;
         Picker.initialize({:title=>title, :pattern=>pattern, :defaults=>defaults});
     }
 

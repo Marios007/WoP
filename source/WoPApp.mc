@@ -27,12 +27,16 @@ class WoPApp extends Application.AppBase {
 
 
     // Return the initial view of your application here:
-    // the welcome screen of the setup as long as no date has been set, else the main pages
+    // the welcome screen of the setup as long as no date has been set, from the due date on
+    // the question whether the baby is here, else the main pages (pregnancy or baby mode)
     function getInitialView()  {
         var calc = new WoPcalcDates(); // may already take over a date set in the phone app
         var drawer = new WoPDrawer();
-        if (Application.Properties.getValue("dateSet") == 0) {
+        if (Application.Properties.getValue("dateSet") == 0 && !$.isBorn()) {
             return [new SetupWelcomeView(), new SetupWelcomeDelegate(new SetupFlow(calc, drawer, true))];
+        }
+        if ($.shouldAskBorn(calc)) {
+            return [new BornQuestionView(), new BornQuestionDelegate(new BornFlow(calc, drawer, true, 0))];
         }
         return $.getMainViews(calc, drawer);
     }

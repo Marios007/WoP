@@ -12,3 +12,7 @@ const TRI2_COLOR = 0xAA55FF; // violet
 
 (:glance)
 const TRI3_COLOR = 0x55AAFF; // sky blue
+
+//! baby mode (after the birth): ring, glance bar and highlights
+(:glance)
+const BABY_COLOR = 0xFFAA55; // apricot

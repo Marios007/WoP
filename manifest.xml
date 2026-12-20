@@ -128,6 +128,7 @@
             <iq:language>fre</iq:language>
             <iq:language>ita</iq:language>
             <iq:language>spa</iq:language>
+            <iq:language>zhs</iq:language>
         </iq:languages>
         <!--
             Use "Monkey C: Configure Monkey Barrel" from the Visual Studio Code

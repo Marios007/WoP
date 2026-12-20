@@ -1,6 +1,6 @@
 ## Pregnancy Widget for Garmin Watches
 
-Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, the baby's size and weight and a size comparison with fruit and vegetables.
+Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, the baby's size and weight and a size comparison with fruit and vegetables. After the birth it shows the age of your baby in days, weeks and months.
 
 <p align="center">
   <img src="screenshots/ConnectIQ/3.0/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
@@ -20,6 +20,21 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
     <td align="center"><img src="screenshots/ConnectIQ/3.0/Main_ENG_fenix9.png" width="184" alt="Main page"><br>Week, trimester and countdown</td>
     <td align="center"><img src="screenshots/ConnectIQ/3.0/Page2_ENG_fenix9.png" width="184" alt="Size and weight"><br>Size and weight</td>
     <td align="center"><img src="screenshots/ConnectIQ/3.0/Page3_ENG_fenix9.png" width="184" alt="Size comparison"><br>Size comparison</td>
+  </tr>
+</table>
+
+### Baby mode
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Main_ENG_fenix9.png" width="184" alt="Age of the baby"><br>Age in days, weeks and months</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Anniversary_ENG_fenix9.png" width="184" alt="Month anniversary"><br>Month anniversary</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Birth_ENG_fenix9.png" width="184" alt="Birth page"><br>Birth date, week and due date</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Question_ENG_fenix9.png" width="184" alt="Is your baby here?"><br>Question from the due date on</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Menu_ENG_fenix9.png" width="184" alt="Settings menu in baby mode"><br>Birth date and name in the menu</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Main_DEU_venu4.png" width="167" alt="Baby mode in German on a Venu 4"><br>German, Venu 4</td>
   </tr>
 </table>
 
@@ -51,22 +66,21 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - Three pages with page indicator (on watches with Connect IQ 3.4 or newer)
 - Week counting style selectable: started week (6W+3 = week 7, German SSW) or completed weeks (6W+3 = week 6); the default depends on the watch language
 - Start of the 2nd and 3rd trimester adjustable
-- Available in 5 languages (GER/ENG/ESP/ITA/FRE)
+- Baby mode after the birth: age of the baby in days, weeks and months, the first year of life as a ring, a page about the birth
+- Name of the baby (on the watch or in the Connect IQ app)
+- New pregnancy from the baby mode menu: clears the birth and the name and starts the setup assistant again
+- Available in 6 languages (GER/ENG/ESP/ITA/FRE/Simplified Chinese)
 
-## What's new in 3.0
+## What's new in 3.1
 
-- Setup assistant at the first start (replaces the "Set due date?" popup), can be run again from the settings menu
-- Overdue display: "3 days overdue" instead of an error message, up to two weeks after the due date
-- Countdown in the glance ("196 days left", "Due today", "3 days overdue")
-- Page indicator and looping pages on newer watches
-- Softer trimester colors (rose, violet, sky blue) and smoother arcs
-- Icons scale with the screen, sharp also on large AMOLED watches
-- Localized week display: "Week 29 (29w 3d)" in English, "30. SSW (29W + 3)" in German
-- "Demo data" hint until a date has been set
-- Settings changed on the phone show up immediately
-- Date picker years follow the current year
-- Dates are shown with the month name ("Feb 1, 2027" / "1. Feb 2027"); the date picker uses day – month – year, except in English
-- Bug fixes and lower memory use
+- Baby mode: once the baby is here, the widget shows its age ("45 days old", "6 weeks 3 days", "1 month 15 days", from the first birthday "1 year 2 months")
+- The ring shows the current year of life in 12 monthly segments; every month anniversary is highlighted ("3 months old today!")
+- Second page looks back at the birth: date, week of pregnancy and how many days early or late
+- From the due date on the widget asks "Is your baby here?" (at most once a day); the birth can also be entered in the settings menu or in the Connect IQ app, and undone ("Back to pregnancy")
+- Name of the baby: can be set already during the pregnancy, on the watch or in the Connect IQ app; after the birth the widget offers to enter it
+- "New pregnancy" in the baby mode menu for the next child: after a confirmation the birth and the name are cleared and the setup assistant starts; week counting and trimester settings are kept
+- Glance in baby mode: name, age in days and weeks/months, bar for the year of life
+- New language: Simplified Chinese (dates as 2027年2月1日, date picker year – month – day)
 
 ---
 

@@ -1,0 +1,195 @@
+<strings>
+    <string id="AppName">孕期</string>
+    <string id="AppNameAbout">孕周小组件</string>
+    <string id="glance_title" scope="glance">孕期信息</string>
+
+    <string id="menu_name">设置</string>
+    <string id="set_birthday">设置预产期</string>
+    <string id="set_lmp">设置末次月经</string>
+    <string id="wop_Settings">孕周设置</string>
+    <string id="trimester2_settings">孕中期开始</string>
+    <string id="trimester3_settings">孕晚期开始</string>
+    <string id="info">关于</string>
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat" scope="glance">孕$1$周 ($2$周+$3$天)</string>
+    <string id="text_top">当前孕周</string>
+    <string id="demoHint">演示数据</string>
+    <string id="weekLabel">孕周</string>
+    <string id="text_countdown1">还有 </string>
+    <string id="text_countdown2"> 天</string>
+    <string id="text_countdown3"> 天</string>
+    <string id="text_wrong_date1">请</string>
+    <string id="text_wrong_date2">设置有效的</string>
+    <string id="text_wrong_date3">预产期</string>
+    <string id="trimester1">孕早期</string>
+    <string id="trimester2">孕中期</string>
+    <string id="trimester3">孕晚期</string>
+    
+
+    <!-- Date picker --> 
+    <string id="datePickerTitle">预产期</string>
+    <string id="lmpPickerTitle">末次月经</string>
+    <string id="dateSeparator">-</string>
+    <!-- $1$ = day, $2$ = month name, $3$ = year -->
+    <string id="dateFormat">$3$年$2$$1$日</string>
+    <string id="month01">1月</string>
+    <string id="month02">2月</string>
+    <string id="month03">3月</string>
+    <string id="month04">4月</string>
+    <string id="month05">5月</string>
+    <string id="month06">6月</string>
+    <string id="month07">7月</string>
+    <string id="month08">8月</string>
+    <string id="month09">9月</string>
+    <string id="month10">10月</string>
+    <string id="month11">11月</string>
+    <string id="month12">12月</string>
+
+    <string id="SettingsDayTitle">日</string>
+    <string id="SettingsMonthTitle">月</string>
+    <string id="SettingsYearTitle">年</string>
+    <string id="group1Title">预产期</string>
+    <string id="group1Description">设置预产期</string>
+    <string id="group3Title">末次月经</string>
+    <string id="group3Description">设置末次月经的日期</string>
+    <string id="group2Title">孕周设置</string>
+    <string id="group2Description">孕期阶段和孕周计算设置</string>
+    <string id="SettingsAreaTitle">孕周计算方式</string>
+    <string id="SettingsArea0">进行中的周 (6周+3天 = 第7周)</string>
+    <string id="SettingsArea1">已满的周 (6周+3天 = 第6周)</string>
+    <string id="SettingsArea0Text">计算正在进行的一周：6周+3天显示为第7周（德国和奥地利常用）</string>
+    <string id="SettingsArea1Text">只计算已满的周：6周+3天显示为第6周（中国常用）</string>
+    <string id="SettingsTri2">孕中期开始周</string>
+    <string id="SettingsTri3">孕晚期开始周</string>
+
+    <!-- SecondPage --> 
+    <string id="text_top_page2">当前身长/体重</string>
+
+    <!-- ThirdPage -->
+    <string id="firstLine">宝宝现在的大小像</string>
+    <string id="size0">还太小</string>
+    <string id="size1">还太小</string>
+    <string id="size2">还太小</string>
+    <string id="size3">还太小</string>
+    <string id="size4">一粒罂粟籽</string>
+    <string id="size5">一粒芝麻</string>
+    <string id="size6">一粒玉米粒</string>
+    <string id="size7">一颗蓝莓</string>
+    <string id="size8">一颗树莓</string>
+    <string id="size9">一颗榛子</string>
+    <string id="size10">一颗椰枣</string>
+    <string id="size11">一个小番茄</string>
+    <string id="size12">一个李子</string>
+    <string id="size13">一个桃子</string>
+    <string id="size14">一个苹果</string>
+    <string id="size15">一个柠檬</string>
+    <string id="size16">一个小橙子</string>
+    <string id="size17">一个牛油果</string>
+    <string id="size18">一个芒果</string>
+    <string id="size19">一个土豆</string>
+    <string id="size20">一个红薯</string>
+    <string id="size21">一个茄子</string>
+    <string id="size22">一个椰子</string>
+    <string id="size23">一颗西兰花</string>
+    <string id="size24">一根黄瓜</string>
+    <string id="size25">一颗紫甘蓝</string>
+    <string id="size26">一个哈密瓜</string>
+    <string id="size27">一颗大白菜</string>
+    <string id="size28">一个菠萝</string>
+    <string id="size29">一根大葱</string>
+    <string id="size30">一个凉薯</string>
+    <string id="size31">一根大蕉</string>
+    <string id="size32">一根大萝卜</string>
+    <string id="size33">一棵莙荙菜</string> 
+    <string id="size34">一根山药</string>
+    <string id="size35">一个冬瓜</string>
+    <string id="size36">一棵芹菜</string> 
+    <string id="size37">一个菠萝蜜</string>
+    <string id="size38">一根大黄</string> <!-- fehlt -->
+    <string id="size39">一个南瓜</string>
+    <string id="size40">一个大西瓜</string>
+    <string id="size41">一个大西瓜</string>
+    <string id="size42">一个大西瓜</string>
+    <string id="size43">请设置正确的预产期</string>
+
+
+    <!-- setup wizard -->
+    <string id="setupTitle">设置向导</string>
+    <string id="setupWelcome">欢迎！</string>
+    <string id="setupWelcomeText">设置预产期，即可查看你的孕周。</string>
+    <string id="setupHint">按 START 继续</string>
+    <string id="setupDueSub">医生给出的日期</string>
+    <string id="setupLmpSub">末次月经第一天</string>
+    <string id="setupLater">稍后</string>
+    <string id="setupLaterSub">显示演示数据</string>
+    <string id="setupDoneTitle">设置完成！</string>
+    <string id="setupRestart">运行设置向导</string>
+
+
+    <!-- countdown / overdue on the main page -->
+    <string id="text_due_today">今天是预产期！</string>
+    <string id="text_overdue_days"> 天 已过预产期</string>
+    <string id="text_overdue_day"> 天 已过预产期</string>
+
+    <!-- glance countdown, $1$ = number of days -->
+    <string id="glance_left" scope="glance">还有 $1$ 天</string>
+    <string id="glance_left1" scope="glance">还有 1 天</string>
+    <string id="glance_today" scope="glance">今天是预产期</string>
+    <string id="glance_over" scope="glance">超预产期 $1$ 天</string>
+    <string id="glance_over1" scope="glance">超预产期 1 天</string>
+    <string id="glance_invalid" scope="glance">请检查预产期</string>
+
+    <!-- baby mode (after the birth) -->
+    <string id="menu_born">宝宝出生了！</string>
+    <string id="birthDate">出生日期</string>
+    <string id="backToPregnancy">返回孕期</string>
+    <string id="newPregnancy">新的孕期</string>
+    <string id="newPregnancyYes">是，重新开始</string>
+    <string id="newPregnancyYesSub">将清除出生日期和名字</string>
+    <string id="newPregnancyCancel">取消</string>
+    <string id="bornQuestion">宝宝出生了吗？</string>
+    <string id="bornYes">是的！</string>
+    <string id="bornYesSub">输入出生日期</string>
+    <string id="bornNotYet">还没有</string>
+    <string id="bornNotYetSub">明天再问</string>
+    <string id="bornMenuHint">请在菜单中输入</string>
+    <string id="babyTop">宝宝已经</string>
+    <!-- $1$ = number of days; babyToday: $1$ = e.g. "3 months" -->
+    <string id="babyDaysOld">出生 $1$ 天</string>
+    <string id="babyDayOld">出生 1 天</string>
+    <string id="babyToday">今天满 $1$！</string>
+    <string id="unitDay">天</string>
+    <string id="unitDays">天</string>
+    <string id="unitWeek">周</string>
+    <string id="unitWeeks">周</string>
+    <string id="unitMonth">个月</string>
+    <string id="unitMonths">个月</string>
+    <string id="unitYear">岁</string>
+    <string id="unitYears">岁</string>
+    <string id="bornOn">出生于</string>
+    <string id="bornAfterDue">晚于预产期 $1$ 天</string>
+    <string id="bornAfterDue1">晚于预产期 1 天</string>
+    <string id="bornBeforeDue">早于预产期 $1$ 天</string>
+    <string id="bornBeforeDue1">早于预产期 1 天</string>
+    <string id="bornOnDue">正好在预产期</string>
+    <string id="groupBabyTitle">宝宝</string>
+    <string id="groupBabyDescription">宝宝的名字（孕期即可设置）和出生日期：出生后小组件显示宝宝的年龄</string>
+    <string id="SettingsBornTitle">宝宝已出生</string>
+    <!-- baby name; $1$ = name -->
+    <string id="babyName">宝宝的名字</string>
+    <string id="nameNotSet">未设置</string>
+    <string id="nameTitle">名字</string>
+    <string id="nameEnter">输入名字</string>
+    <string id="nameEnterSub">在手表上</string>
+    <string id="nameLater">稍后</string>
+    <string id="nameLaterSub">或在 Connect IQ 应用中</string>
+    <string id="nameInApp">请在手机上的 Connect IQ 应用中输入名字</string>
+    <string id="babyTopName">$1$ 已经</string>
+    <string id="bornOnName">$1$ 出生于</string>
+    <string id="welcomeName">欢迎你，$1$！</string>
+    <!-- baby mode glance: $1$ = days; age: $1$ weeks $2$ days / $3$ months $4$ days -->
+    <string id="glance_baby" scope="glance">宝宝</string>
+    <string id="glance_babyDays" scope="glance">$1$ 天</string>
+    <string id="glance_babyDay1" scope="glance">1 天</string>
+    <string id="glance_babyAge" scope="glance">$1$周$2$天 / $3$个月$4$天</string>
+</strings>

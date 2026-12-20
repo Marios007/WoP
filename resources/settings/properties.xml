@@ -10,4 +10,10 @@
     <property id="weekSettingInit" type="number">0</property>
     <property id="trimester2start" type="number">13</property>
     <property id="trimester3start" type="number">29</property>
+    <!-- baby mode: after the birth the app shows the age of the baby -->
+    <property id="born" type="boolean">false</property>
+    <property id="birthDay" type="number">1</property>
+    <property id="birthMonth" type="number">1</property>
+    <property id="birthYear" type="number">2027</property>
+    <property id="babyName" type="string"></property>
 </properties>

@@ -13,6 +13,7 @@ class WoPGlanceView extends WatchUi.GlanceView {
 
     private var _message = "";
     private var _countdown = null;  // e.g. "noch 196 Tage", null for an invalid date
+    private var _babyFraction = null; // baby mode: share of the current year of life, null in pregnancy mode
     private var _appTitle;
     private var _weekFormat;
     private var _woPDates;
@@ -31,7 +32,6 @@ class WoPGlanceView extends WatchUi.GlanceView {
 
     // Load your resources here
     function onLayout(dc) {
-        _appTitle = WatchUi.loadResource(Rez.Strings.glance_title);
         _weekFormat = WatchUi.loadResource(Rez.Strings.weekFormat);
         GW = dc.getWidth();
         GH = dc.getHeight();
@@ -42,6 +42,23 @@ class WoPGlanceView extends WatchUi.GlanceView {
     }
 
     function onShow() {
+        if ($.isBorn()) {
+            // baby mode: "Baby  45 days", "6w 3d / 1m 14d", bar = current year of life
+            _appTitle = $.babyName();
+            if (_appTitle == null) {
+                _appTitle = WatchUi.loadResource(Rez.Strings.glance_baby);
+            }
+            var age = _calc.getBabyAge();
+            var days = age.get(:days);
+            _countdown = (days == 1) ? WatchUi.loadResource(Rez.Strings.glance_babyDay1)
+                : Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyDays) as String, [days]);
+            _message = Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyAge) as String,
+                [age.get(:weeks), age.get(:weekDays), age.get(:months), age.get(:monthDays)]);
+            _babyFraction = age.get(:fraction);
+            return;
+        }
+        _babyFraction = null;
+        _appTitle = WatchUi.loadResource(Rez.Strings.glance_title);
         _woPDates = _calc.getDates();
         if (!_woPDates.get(:valid)) {
             _message = WatchUi.loadResource(Rez.Strings.glance_invalid);
@@ -85,17 +102,27 @@ class WoPGlanceView extends WatchUi.GlanceView {
         dc.drawText(0, ((GH/1.333)-heightAdj), font, _message, G.TEXT_JUSTIFY_LEFT);
 
         var y = (GH/2) - PEN_BACKGROUND;
-        var trimester = _woPDates.get(:trimester); // 0 = invalid date -> only the gray bar
+        var marker = null;
+        if (_babyFraction != null) {
+            // baby mode: one bar for the current year of life
+            marker = _babyFraction * GW;
+            dc.setPenWidth(PEN_BACKGROUND);
+            dc.setColor(G.COLOR_DK_GRAY, -1);
+            dc.drawLine(0, y, GW, y);
+            dc.setPenWidth(PEN_PROGRESS);
+            dc.setColor($.BABY_COLOR, -1);
+            dc.drawLine(0, y, marker, y);
+        }
+        var trimester = (_babyFraction != null) ? -1 : _woPDates.get(:trimester); // 0 = invalid date -> only the gray bar
 
         // gray background of all trimesters
         dc.setPenWidth(PEN_BACKGROUND);
         dc.setColor(G.COLOR_DK_GRAY, -1);
-        for (var i = 0; i < 3; i++) {
+        for (var i = 0; i < 3 && trimester >= 0; i++) {
             dc.drawLine(_segStart[i], y, _segEnd[i], y);
         }
 
         // past trimesters completely, the current one up to today
-        var marker = null;
         dc.setPenWidth(PEN_PROGRESS);
         for (var i = 0; i < trimester; i++) {
             var end = _segEnd[i];

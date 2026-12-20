@@ -21,10 +21,9 @@
     <string id="text_wrong_date1">Bitte </string>
     <string id="text_wrong_date2">plausibles Datum </string>
     <string id="text_wrong_date3">einstellen</string>
-    <string id="first"></string>
-    <string id="second"></string>
-    <string id="third"></string>
-    <string id="trimester">. Trimester</string>
+    <string id="trimester1">1. Trimester</string>
+    <string id="trimester2">2. Trimester</string>
+    <string id="trimester3">3. Trimester</string>
 
     <!-- Date picker --> 
     <string id="datePickerTitle">Geburtstermin</string>
@@ -140,4 +139,58 @@
     <string id="glance_over" scope="glance">ET+$1$</string>
     <string id="glance_over1" scope="glance">ET+1</string>
     <string id="glance_invalid" scope="glance">Termin prüfen</string>
+
+    <!-- baby mode (after the birth) -->
+    <string id="menu_born">Baby ist da!</string>
+    <string id="birthDate">Geburtsdatum</string>
+    <string id="backToPregnancy">Zurück zur Schwangerschaft</string>
+    <string id="newPregnancy">Neue Schwangerschaft</string>
+    <string id="newPregnancyYes">Ja, neu starten</string>
+    <string id="newPregnancyYesSub">Geburt und Name werden gelöscht</string>
+    <string id="newPregnancyCancel">Abbrechen</string>
+    <string id="bornQuestion">Ist dein Baby schon da?</string>
+    <string id="bornYes">Ja!</string>
+    <string id="bornYesSub">Geburtsdatum eingeben</string>
+    <string id="bornNotYet">Noch nicht</string>
+    <string id="bornNotYetSub">morgen wieder fragen</string>
+    <string id="bornMenuHint">Im Menü eintragen</string>
+    <string id="babyTop">Dein Baby ist</string>
+    <!-- $1$ = number of days; babyToday: $1$ = e.g. "3 months" -->
+    <string id="babyDaysOld">$1$ Tage alt</string>
+    <string id="babyDayOld">1 Tag alt</string>
+    <string id="babyToday">Heute $1$ alt!</string>
+    <string id="unitDay">Tag</string>
+    <string id="unitDays">Tage</string>
+    <string id="unitWeek">Woche</string>
+    <string id="unitWeeks">Wochen</string>
+    <string id="unitMonth">Monat</string>
+    <string id="unitMonths">Monate</string>
+    <string id="unitYear">Jahr</string>
+    <string id="unitYears">Jahre</string>
+    <string id="bornOn">Geboren am</string>
+    <string id="bornAfterDue">$1$ Tage nach ET</string>
+    <string id="bornAfterDue1">1 Tag nach ET</string>
+    <string id="bornBeforeDue">$1$ Tage vor ET</string>
+    <string id="bornBeforeDue1">1 Tag vor ET</string>
+    <string id="bornOnDue">genau am ET</string>
+    <string id="groupBabyTitle">Baby</string>
+    <string id="groupBabyDescription">Name deines Babys (auch schon in der Schwangerschaft) und Geburt: danach zeigt das Widget das Alter deines Babys</string>
+    <string id="SettingsBornTitle">Baby ist geboren</string>
+    <!-- baby name; $1$ = name -->
+    <string id="babyName">Name des Babys</string>
+    <string id="nameNotSet">nicht eingetragen</string>
+    <string id="nameTitle">Name</string>
+    <string id="nameEnter">Name eingeben</string>
+    <string id="nameEnterSub">auf der Uhr</string>
+    <string id="nameLater">Später</string>
+    <string id="nameLaterSub">oder in der Connect IQ App</string>
+    <string id="nameInApp">Bitte trage den Namen in der Connect IQ App auf dem Handy ein</string>
+    <string id="babyTopName">$1$ ist</string>
+    <string id="bornOnName">$1$, geboren am</string>
+    <string id="welcomeName">Willkommen, $1$!</string>
+    <!-- baby mode glance: $1$ = days; age: $1$ weeks $2$ days / $3$ months $4$ days -->
+    <string id="glance_baby" scope="glance">Baby</string>
+    <string id="glance_babyDays" scope="glance">$1$ Tage</string>
+    <string id="glance_babyDay1" scope="glance">1 Tag</string>
+    <string id="glance_babyAge" scope="glance">$1$W $2$T / $3$M $4$T</string>
 </strings>

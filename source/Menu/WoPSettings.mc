@@ -44,7 +44,7 @@ class WeekMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
         var text = started ? Rez.Strings.SettingsArea0Text : Rez.Strings.SettingsArea1Text;
-        WatchUi.pushView(new $.SimpleTextView(WatchUi.loadResource(text) as String), new $.SimpleTextDelegate(), WatchUi.SLIDE_UP);
+        WatchUi.pushView(new $.SimpleTextView(WatchUi.loadResource(text) as String), new $.SimpleTextDelegate(2), WatchUi.SLIDE_UP);
     }
 
     public function onBack() as Void {
@@ -87,9 +87,13 @@ class SimpleTextView extends WatchUi.View {
 
 //! Simple delegate that closes view on any button press
 class SimpleTextDelegate extends WatchUi.BehaviorDelegate {
-    
-    public function initialize() {
+
+    private var _pops as Number;
+
+    //! @param pops number of views to close: 2 = the text and the menu below it
+    public function initialize(pops as Number) {
         BehaviorDelegate.initialize();
+        _pops = pops;
     }
 
     public function onKey(keyEvent as KeyEvent) as Boolean {
@@ -109,8 +113,9 @@ class SimpleTextDelegate extends WatchUi.BehaviorDelegate {
 
         // Helper method to close view safely
     private function closeView() as Boolean {
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
+        for (var i = 0; i < _pops; i++) {
+            WatchUi.popView(WatchUi.SLIDE_DOWN);
+        }
         return true;
     }
 }
