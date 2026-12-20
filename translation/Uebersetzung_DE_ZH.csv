@@ -54,7 +54,7 @@ SettingsArea0Text;Zählt die laufende Woche: 6 Wochen + 3 Tage wird als 7. SSW a
 SettingsArea1Text;Zählt nur vollendete Wochen: 6 Wochen + 3 Tage wird als 6. SSW angezeigt (üblich im englischsprachigen Raum);只计算已满的周：6周+3天显示为第6周（中国常用）;
 SettingsTri2;Beginn 2. Trimester;孕中期开始周;
 SettingsTri3;Beginn 3. Trimester;孕晚期开始周;
-text_top_page2;Größe und Gewicht;当前身高/体重;
+text_top_page2;Größe und Gewicht;当前身长/体重;
 firstLine;Das Baby ist jetzt so groß wie;宝宝现在的大小像;
 size0;Baby noch zu klein;宝宝还太小;
 size1;Baby noch zu klein;宝宝还太小;
