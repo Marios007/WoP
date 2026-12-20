@@ -37,12 +37,12 @@ class DatePicker extends WatchUi.Picker {
     //!             :birth to pick the day the baby was born
     public function initialize(mode as Symbol) {
         var titleText = (mode == :lmp) ? $.Rez.Strings.lmpPickerTitle : $.Rez.Strings.datePickerTitle;
-        // year range relative to today: a pregnancy spans at most ~10 months,
-        // so the last period lies in this or last year, the due date in last (overdue),
-        // this or next year; the birth lies in the past (up to 5 years, also for an older child)
+        // year range relative to today: up to 5 years back for all dates, so an older
+        // child can be entered too (past due date -> "Is your baby here?" -> birth date);
+        // the due date can lie up to next year, the last period and the birth not in the future
         var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var thisYear = now.year;
-        var yearStart = thisYear - 1;
+        var yearStart = thisYear - 5;
         var yearStop = (mode == :dueDate) ? thisYear + 1 : thisYear;
         var title = new WatchUi.Text({:text=>titleText, :locX=>WatchUi.LAYOUT_HALIGN_CENTER,
             :locY=>WatchUi.LAYOUT_VALIGN_BOTTOM,:font=>Graphics.FONT_SYSTEM_TINY, :color=>Graphics.COLOR_WHITE});
@@ -53,7 +53,6 @@ class DatePicker extends WatchUi.Picker {
         var day; var month; var year;
         if (mode == :birth) {
             titleText = $.Rez.Strings.birthDate;
-            yearStart = thisYear - 5;
             if ($.isBorn()) {
                 day = Properties.getValue("birthDay");
                 month = Properties.getValue("birthMonth");
