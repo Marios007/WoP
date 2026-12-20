@@ -27,7 +27,8 @@ SECTIONS = [
     ("App-Name", ["AppName", "AppNameAbout"]),
     ("Glance (Kurzansicht in der Widget-Liste)", [
         "glance_title", "glance_left", "glance_left1", "glance_today", "glance_over", "glance_over1",
-        "glance_invalid", "glance_baby", "glance_babyDays", "glance_babyDay1", "glance_babyAge"]),
+        "glance_invalid", "glance_baby", "glance_babyDays", "glance_babyDay1", "glance_babyAge",
+        "glance_babyYears", "glance_babyYear1", "glance_babyMonths"]),
     ("Menü auf der Uhr", [
         "menu_name", "set_birthday", "set_lmp", "wop_Settings", "trimester2_settings",
         "trimester3_settings", "info", "about_by", "weekLabel"]),

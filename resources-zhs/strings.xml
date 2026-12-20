@@ -193,4 +193,8 @@
     <string id="glance_babyDays" scope="glance">$1$ 天</string>
     <string id="glance_babyDay1" scope="glance">1 天</string>
     <string id="glance_babyAge" scope="glance">$1$周$2$天 / $3$个月$4$天</string>
+    <!-- from the first birthday on: $1$ = years; months: $1$ months $2$ days -->
+    <string id="glance_babyYears" scope="glance">$1$ 岁</string>
+    <string id="glance_babyYear1" scope="glance">1 岁</string>
+    <string id="glance_babyMonths" scope="glance">$1$个月$2$天</string>
 </strings>

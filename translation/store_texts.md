@@ -26,7 +26,7 @@ Features:
 • Due date or last period, set on the watch or on the phone
 • Week counting: started week (6w+3 = week 7) or completed weeks (6w+3 = week 6)
 • Start of the 2nd and 3rd trimester adjustable
-• Baby mode after the birth: age in days, weeks and months, the year of life as a ring, month anniversaries and a page about the birth
+• Baby mode after the birth: age in days, weeks and months (from the first birthday in years and months), the year of life as a ring, month anniversaries and a page about the birth
 • Name of your baby, on the watch or in the Connect IQ app
 • "New pregnancy" for the next child
 • Setup assistant can be started again at any time
@@ -40,7 +40,7 @@ The widget is free. If you like it, you can support me with a donation: https://
 **What's new**
 ```
 V3.1
-• Baby mode: after the birth the widget shows the age of your baby in days, weeks and months
+• Baby mode: after the birth the widget shows the age of your baby in days, weeks and months, from the first birthday on in years and months
 • The ring shows the current year of life in 12 monthly segments, every month anniversary is highlighted
 • Second page looks back at the birth: date, week of pregnancy and days early or late
 • From the due date on the widget asks "Is your baby here?" (at most once a day); the birth can also be entered in the menu or in the Connect IQ app
@@ -75,7 +75,7 @@ Funktionen:
 • Geburtstermin oder letzte Periode, einstellbar auf der Uhr oder am Handy
 • Zählweise: angefangene Woche (6W+3 = 7. SSW) oder vollendete Wochen (6W+3 = 6. SSW)
 • Beginn des 2. und 3. Trimesters einstellbar
-• Baby-Modus nach der Geburt: Alter in Tagen, Wochen und Monaten, das Lebensjahr als Ring, Monatstage und eine Seite zur Geburt
+• Baby-Modus nach der Geburt: Alter in Tagen, Wochen und Monaten (ab dem ersten Geburtstag in Jahren und Monaten), das Lebensjahr als Ring, Monatstage und eine Seite zur Geburt
 • Name deines Babys, auf der Uhr oder in der Connect IQ App
 • „Neue Schwangerschaft“ für das nächste Kind
 • Einrichtungsassistent jederzeit erneut startbar
@@ -89,7 +89,7 @@ Das Widget ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende 
 **Neuigkeiten**
 ```
 V3.1
-• Baby-Modus: Nach der Geburt zeigt das Widget das Alter deines Babys in Tagen, Wochen und Monaten
+• Baby-Modus: Nach der Geburt zeigt das Widget das Alter deines Babys in Tagen, Wochen und Monaten, ab dem ersten Geburtstag in Jahren und Monaten
 • Der Ring zeigt das aktuelle Lebensjahr in 12 Monatssegmenten, jeder Monatstag wird hervorgehoben
 • Die zweite Seite blickt auf die Geburt zurück: Datum, SSW und wie viele Tage vor oder nach dem Termin
 • Ab dem Termin fragt das Widget „Ist dein Baby schon da?“ (höchstens einmal am Tag); die Geburt lässt sich auch im Menü oder in der Connect IQ App eintragen
@@ -124,7 +124,7 @@ Fonctionnalités :
 • Date prévue d'accouchement ou dernières règles, à régler sur la montre ou le téléphone
 • Mode de calcul : semaine entamée (6S+3 = 7e SA) ou semaines complètes (6S+3 = 6e SA)
 • Début du 2e et du 3e trimestre réglable
-• Mode bébé après la naissance : âge en jours, semaines et mois, l'année de vie sous forme d'anneau, anniversaires mensuels et une page sur la naissance
+• Mode bébé après la naissance : âge en jours, semaines et mois (à partir du premier anniversaire en années et mois), l'année de vie sous forme d'anneau, anniversaires mensuels et une page sur la naissance
 • Prénom de ton bébé, sur la montre ou dans l'application Connect IQ
 • « Nouvelle grossesse » pour l'enfant suivant
 • L'assistant de configuration peut être relancé à tout moment
@@ -138,7 +138,7 @@ Le widget est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 **Nouveautés**
 ```
 V3.1
-• Mode bébé : après la naissance, le widget affiche l'âge de ton bébé en jours, semaines et mois
+• Mode bébé : après la naissance, le widget affiche l'âge de ton bébé en jours, semaines et mois, puis en années et mois à partir du premier anniversaire
 • L'anneau montre l'année de vie en cours en 12 segments mensuels, chaque anniversaire mensuel est mis en valeur
 • La deuxième page revient sur la naissance : date, semaine de grossesse et nombre de jours d'avance ou de retard
 • À partir du terme, le widget demande « Ton bébé est-il là ? » (au plus une fois par jour) ; la naissance peut aussi être saisie dans le menu ou dans l'application Connect IQ
@@ -174,7 +174,7 @@ Funzioni:
 • Data presunta del parto o ultimo ciclo, da impostare sull'orologio o sul telefono
 • Conteggio: settimana in corso (6S+3 = 7ª SG) o settimane complete (6S+3 = 6ª SG)
 • Inizio del 2° e del 3° trimestre regolabile
-• Modalità bebè dopo la nascita: età in giorni, settimane e mesi, l'anno di vita come anello, i mesi compiuti e una pagina sulla nascita
+• Modalità bebè dopo la nascita: età in giorni, settimane e mesi (dal primo compleanno in anni e mesi), l'anno di vita come anello, i mesi compiuti e una pagina sulla nascita
 • Nome del tuo bebè, sull'orologio o nell'app Connect IQ
 • "Nuova gravidanza" per il figlio successivo
 • L'assistente di configurazione può essere riavviato in qualsiasi momento
@@ -188,7 +188,7 @@ Il widget è gratuito. Se ti piace, puoi sostenermi con una donazione: https://w
 **Novità**
 ```
 V3.1
-• Modalità bebè: dopo la nascita il widget mostra l'età del tuo bebè in giorni, settimane e mesi
+• Modalità bebè: dopo la nascita il widget mostra l'età del tuo bebè in giorni, settimane e mesi, dal primo compleanno in anni e mesi
 • L'anello mostra l'anno di vita in corso in 12 segmenti mensili, ogni mese compiuto viene evidenziato
 • La seconda pagina ripercorre la nascita: data, settimana di gravidanza e giorni di anticipo o ritardo
 • Dal termine in poi il widget chiede "Il tuo bebè è arrivato?" (al massimo una volta al giorno); la nascita si può inserire anche nel menu o nell'app Connect IQ
@@ -223,7 +223,7 @@ Funciones:
 • Fecha prevista de parto o última regla, en el reloj o en el móvil
 • Cómputo: semana en curso (6S+3 = 7.ª SG) o semanas completas (6S+3 = 6.ª SG)
 • Inicio del 2.º y del 3.er trimestre ajustable
-• Modo bebé después del nacimiento: edad en días, semanas y meses, el año de vida como anillo, los cumplemeses y una página sobre el nacimiento
+• Modo bebé después del nacimiento: edad en días, semanas y meses (desde el primer cumpleaños en años y meses), el año de vida como anillo, los cumplemeses y una página sobre el nacimiento
 • Nombre de tu bebé, en el reloj o en la app Connect IQ
 • «Nuevo embarazo» para el siguiente hijo
 • El asistente de configuración se puede volver a iniciar en cualquier momento
@@ -237,7 +237,7 @@ El widget es gratuito. Si te gusta, puedes apoyarme con una donación: https://w
 **Novedades**
 ```
 V3.1
-• Modo bebé: después del nacimiento, el widget muestra la edad de tu bebé en días, semanas y meses
+• Modo bebé: después del nacimiento, el widget muestra la edad de tu bebé en días, semanas y meses, y desde el primer cumpleaños en años y meses
 • El anillo muestra el año de vida actual en 12 segmentos mensuales y destaca cada cumplemés
 • La segunda página repasa el nacimiento: fecha, semana de embarazo y días de adelanto o retraso
 • A partir de la fecha prevista, el widget pregunta «¿Ya llegó tu bebé?» (como máximo una vez al día); el nacimiento también se puede introducir en el menú o en la app Connect IQ
@@ -272,7 +272,7 @@ V3.1
 • 可在手表或手机上设置预产期或末次月经
 • 孕周计算方式：进行中的周（6周+3天 = 第7周）或已满的周（6周+3天 = 第6周）
 • 孕中期和孕晚期的开始周可调整
-• 宝宝出生后的宝宝模式：以天、周和月显示年龄，用圆环显示当前这一岁，每月满月提醒，以及出生信息页
+• 宝宝出生后的宝宝模式：以天、周和月显示年龄（满一岁后以岁和月显示），用圆环显示当前这一岁，每月满月提醒，以及出生信息页
 • 宝宝的名字，可在手表或 Connect IQ 应用中设置
 • “新的孕期”，用于下一个宝宝
 • 可随时重新启动设置向导
@@ -286,7 +286,7 @@ V3.1
 **新功能**
 ```
 V3.1
-• 宝宝模式：宝宝出生后，小组件以天、周和月显示宝宝的年龄
+• 宝宝模式：宝宝出生后，小组件以天、周和月显示宝宝的年龄，满一岁后以岁和月显示
 • 圆环以 12 个月份分段显示当前这一岁，每个满月都会突出显示
 • 第二页回顾出生信息：日期、孕周以及提前或推迟的天数
 • 从预产期起，小组件会询问“宝宝出生了吗？”（每天最多一次）；也可以在菜单或 Connect IQ 应用中输入出生日期

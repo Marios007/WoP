@@ -194,4 +194,8 @@
     <string id="glance_babyDays" scope="glance">$1$ Tage</string>
     <string id="glance_babyDay1" scope="glance">1 Tag</string>
     <string id="glance_babyAge" scope="glance">$1$W $2$T / $3$M $4$T</string>
+    <!-- from the first birthday on: $1$ = years; months: $1$ months $2$ days -->
+    <string id="glance_babyYears" scope="glance">$1$ Jahre</string>
+    <string id="glance_babyYear1" scope="glance">1 Jahr</string>
+    <string id="glance_babyMonths" scope="glance">$1$M $2$T</string>
 </strings>

@@ -49,17 +49,12 @@ class BabyView extends WatchUi.View {
         var months = _age.get(:months) as Number;
         var monthDays = _age.get(:monthDays) as Number;
 
-        var monthText = $.amountText(months / 12, months % 12,
-            [Rez.Strings.unitYear, Rez.Strings.unitYears, Rez.Strings.unitMonth, Rez.Strings.unitMonths]);
-        // anniversary: "3 months", "14 months" (up to 2 years), "1 year", "2 years" -
-        // a single unit, so the line stays short; from 2 years on only on the birthday
+        // anniversary: "3 months", "1 year 2 months", "2 years" - every month up to
+        // the second birthday, from then on only on the birthday
         var anniversary = null;
-        if (monthDays == 0 && months > 0) {
-            if (months % 12 == 0) {
-                anniversary = $.amountText(months / 12, 0, [Rez.Strings.unitYear, Rez.Strings.unitYears, null, null]);
-            } else if (months < 24) {
-                anniversary = $.amountText(months, 0, [Rez.Strings.unitMonth, Rez.Strings.unitMonths, null, null]);
-            }
+        if (monthDays == 0 && months > 0 && (months < 24 || months % 12 == 0)) {
+            anniversary = $.amountText(months / 12, months % 12,
+                [Rez.Strings.unitYear, Rez.Strings.unitYears, Rez.Strings.unitMonth, Rez.Strings.unitMonths]);
         }
 
         // top line: welcome on the day of birth, highlighted on every month anniversary
@@ -78,20 +73,24 @@ class BabyView extends WatchUi.View {
                 : WatchUi.loadResource(Rez.Strings.babyTop) as String);
         }
 
+        if (months >= 12) {
+            // from the first birthday on only years and months: "1 year" / "2 months 5 days"
+            _days.setText($.amountText(months / 12, 0, [Rez.Strings.unitYear, Rez.Strings.unitYears, null, null]));
+            _weeks.setColor($.BABY_COLOR);
+            _weeks.setText($.amountText(months % 12, monthDays,
+                [Rez.Strings.unitMonth, Rez.Strings.unitMonths, Rez.Strings.unitDay, Rez.Strings.unitDays]));
+            _months.setText("");
+            return;
+        }
+        _weeks.setColor(Graphics.COLOR_WHITE);
         _days.setText((days == 1) ? WatchUi.loadResource(Rez.Strings.babyDayOld) as String
             : Lang.format(WatchUi.loadResource(Rez.Strings.babyDaysOld) as String, [days]));
         // weeks only from the first full week on, months from the first full month on
         // (below that they would just repeat the days)
         _weeks.setText((days >= 7) ? $.amountText(_age.get(:weeks), _age.get(:weekDays),
             [Rez.Strings.unitWeek, Rez.Strings.unitWeeks, Rez.Strings.unitDay, Rez.Strings.unitDays]) : "");
-        if (months == 0) {
-            _months.setText("");
-        } else if (months >= 12) {
-            _months.setText(monthText);
-        } else {
-            _months.setText($.amountText(months, monthDays,
-                [Rez.Strings.unitMonth, Rez.Strings.unitMonths, Rez.Strings.unitDay, Rez.Strings.unitDays]));
-        }
+        _months.setText((months == 0) ? "" : $.amountText(months, monthDays,
+            [Rez.Strings.unitMonth, Rez.Strings.unitMonths, Rez.Strings.unitDay, Rez.Strings.unitDays]));
     }
 
     function onUpdate(dc as Dc) as Void {

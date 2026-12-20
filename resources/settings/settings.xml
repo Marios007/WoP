@@ -82,7 +82,7 @@
     </setting>
 
     <setting propertyKey="@Properties.birthYear" title="@Strings.SettingsYearTitle">
-      <settingConfig type="numeric" min="2025" max="2035" required="true"/>
+      <settingConfig type="numeric" min="2021" max="2035" required="true"/>
     </setting>
   </group>
   <group id="groupArea" title="@Strings.group2Title" description="@Strings.group2Description">

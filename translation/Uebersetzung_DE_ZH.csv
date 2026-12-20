@@ -168,3 +168,6 @@ glance_baby;Baby;宝宝;
 glance_babyDays;$1$ Tage;$1$ 天;
 glance_babyDay1;1 Tag;1 天;
 glance_babyAge;$1$W $2$T / $3$M $4$T;$1$周$2$天 / $3$个月$4$天;
+glance_babyYears;$1$ Jahre;$1$ 岁;
+glance_babyYear1;1 Jahr;1 岁;
+glance_babyMonths;$1$M $2$T;$1$个月$2$天;

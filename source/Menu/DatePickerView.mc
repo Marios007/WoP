@@ -39,7 +39,7 @@ class DatePicker extends WatchUi.Picker {
         var titleText = (mode == :lmp) ? $.Rez.Strings.lmpPickerTitle : $.Rez.Strings.datePickerTitle;
         // year range relative to today: a pregnancy spans at most ~10 months,
         // so the last period lies in this or last year, the due date in last (overdue),
-        // this or next year; the birth lies in the past (a few years for later corrections)
+        // this or next year; the birth lies in the past (up to 5 years, also for an older child)
         var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var thisYear = now.year;
         var yearStart = thisYear - 1;
@@ -53,7 +53,7 @@ class DatePicker extends WatchUi.Picker {
         var day; var month; var year;
         if (mode == :birth) {
             titleText = $.Rez.Strings.birthDate;
-            yearStart = thisYear - 3;
+            yearStart = thisYear - 5;
             if ($.isBorn()) {
                 day = Properties.getValue("birthDay");
                 month = Properties.getValue("birthMonth");

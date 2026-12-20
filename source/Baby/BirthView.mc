@@ -40,13 +40,16 @@ class BirthView extends WatchUi.View {
         // days after the due date, negative before
         var late = _calc.daysBetween(_calc.getDateOfBirth(), _calc.getBirthDate());
         var pregnant = 280 + late;
-        if (pregnant >= 0 && pregnant <= 300) {
-            var completed = pregnant / 7;
-            var started = (Properties.getValue("weekSetting") == 1);
-            week.setText($.weekLine({:week => started ? completed + 1 : completed,
-                :exactWeek => completed, :dayInWeek => pregnant % 7},
-                WatchUi.loadResource(Rez.Strings.weekFormat) as String));
+        if (pregnant < 0 || pregnant > 300) {
+            // the due date does not belong to this birth (e.g. an older child entered
+            // later, or the due date of the next pregnancy) -> only the birth date
+            return;
         }
+        var completed = pregnant / 7;
+        var started = (Properties.getValue("weekSetting") == 1);
+        week.setText($.weekLine({:week => started ? completed + 1 : completed,
+            :exactWeek => completed, :dayInWeek => pregnant % 7},
+            WatchUi.loadResource(Rez.Strings.weekFormat) as String));
         var text;
         if (late == 0) {
             text = WatchUi.loadResource(Rez.Strings.bornOnDue) as String;

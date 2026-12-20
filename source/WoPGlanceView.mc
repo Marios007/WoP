@@ -50,10 +50,20 @@ class WoPGlanceView extends WatchUi.GlanceView {
             }
             var age = _calc.getBabyAge();
             var days = age.get(:days);
-            _countdown = (days == 1) ? WatchUi.loadResource(Rez.Strings.glance_babyDay1)
-                : Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyDays) as String, [days]);
-            _message = Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyAge) as String,
-                [age.get(:weeks), age.get(:weekDays), age.get(:months), age.get(:monthDays)]);
+            var months = age.get(:months);
+            if (months >= 12) {
+                // from the first birthday on only years and months: "1 year", "2m 5d"
+                var years = months / 12;
+                _countdown = (years == 1) ? WatchUi.loadResource(Rez.Strings.glance_babyYear1)
+                    : Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyYears) as String, [years]);
+                _message = Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyMonths) as String,
+                    [months % 12, age.get(:monthDays)]);
+            } else {
+                _countdown = (days == 1) ? WatchUi.loadResource(Rez.Strings.glance_babyDay1)
+                    : Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyDays) as String, [days]);
+                _message = Lang.format(WatchUi.loadResource(Rez.Strings.glance_babyAge) as String,
+                    [age.get(:weeks), age.get(:weekDays), months, age.get(:monthDays)]);
+            }
             _babyFraction = age.get(:fraction);
             return;
         }

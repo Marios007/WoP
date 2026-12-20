@@ -1,6 +1,6 @@
 ## Pregnancy Widget for Garmin Watches
 
-Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, the baby's size and weight and a size comparison with fruit and vegetables. After the birth it shows the age of your baby in days, weeks and months.
+Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, the baby's size and weight and a size comparison with fruit and vegetables. After the birth it shows the age of your baby in days, weeks and months, from the first birthday on in years and months.
 
 <p align="center">
   <img src="screenshots/ConnectIQ/3.0/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
@@ -66,14 +66,14 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - Three pages with page indicator (on watches with Connect IQ 3.4 or newer)
 - Week counting style selectable: started week (6W+3 = week 7, German SSW) or completed weeks (6W+3 = week 6); the default depends on the watch language
 - Start of the 2nd and 3rd trimester adjustable
-- Baby mode after the birth: age of the baby in days, weeks and months, the first year of life as a ring, a page about the birth
+- Baby mode after the birth: age of the baby in days, weeks and months (from the first birthday on in years and months), the current year of life as a ring, a page about the birth
 - Name of the baby (on the watch or in the Connect IQ app)
 - New pregnancy from the baby mode menu: clears the birth and the name and starts the setup assistant again
 - Available in 6 languages (GER/ENG/ESP/ITA/FRE/Simplified Chinese)
 
 ## What's new in 3.1
 
-- Baby mode: once the baby is here, the widget shows its age ("45 days old", "6 weeks 3 days", "1 month 15 days", from the first birthday "1 year 2 months")
+- Baby mode: once the baby is here, the widget shows its age ("45 days old", "6 weeks 3 days", "1 month 15 days"); from the first birthday on years and months ("1 year", "2 months 5 days"), also in the glance
 - The ring shows the current year of life in 12 monthly segments; every month anniversary is highlighted ("3 months old today!")
 - Second page looks back at the birth: date, week of pregnancy and how many days early or late
 - From the due date on the widget asks "Is your baby here?" (at most once a day); the birth can also be entered in the settings menu or in the Connect IQ app, and undone ("Back to pregnancy")
