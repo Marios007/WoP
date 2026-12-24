@@ -3,9 +3,9 @@
 Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, and a fruit or vegetable as big as the baby with its length and weight. After the birth it shows the age of your baby in days, weeks and months, from the first birthday on in years and months.
 
 <p align="center">
-  <img src="screenshots/ConnectIQ/3.2/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
-  <img src="screenshots/ConnectIQ/3.2/Size_ENG_forerunner265.png" width="207" alt="Size comparison on a Forerunner 265">
-  <img src="screenshots/ConnectIQ/3.2/Baby_Main_ENG_venu4.png" width="192" alt="Baby mode on a Venu 4">
+  <img src="screenshots/ConnectIQ/3.3/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
+  <img src="screenshots/ConnectIQ/3.3/Size_ENG_forerunner265.png" width="207" alt="Size comparison on a Forerunner 265">
+  <img src="screenshots/ConnectIQ/3.3/Baby_Main_ENG_venu4.png" width="192" alt="Baby mode on a Venu 4">
 </p>
 
 Get it in the Connect IQ Store:
@@ -17,8 +17,8 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Main_ENG_fenix9.png" width="184" alt="Main page"><br>Week, trimester, countdown and due date</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Size_ENG_fenix9.png" width="184" alt="Size comparison"><br>Size comparison, length and weight</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Main_ENG_fenix9.png" width="184" alt="Main page"><br>Week, trimester, countdown and due date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Size_ENG_fenix9.png" width="184" alt="Size comparison"><br>Size comparison, length and weight</td>
   </tr>
 </table>
 
@@ -26,14 +26,14 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Main_ENG_fenix9.png" width="184" alt="Age of the baby"><br>Age in days, weeks and months</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Anniversary_ENG_fenix9.png" width="184" alt="Month anniversary"><br>Month anniversary</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Birth_ENG_fenix9.png" width="184" alt="Birth page"><br>Birth date, week and due date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Main_ENG_fenix9.png" width="184" alt="Age of the baby"><br>Age in days, weeks and months</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Anniversary_ENG_fenix9.png" width="184" alt="Month anniversary"><br>Month anniversary</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Birth_ENG_fenix9.png" width="184" alt="Birth page"><br>Birth date, week and due date</td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Years_ENG_fenix9.png" width="184" alt="Age from the first birthday on"><br>From the first birthday on</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Question_ENG_fenix9.png" width="184" alt="Is your baby here?"><br>Question from the due date on</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Menu_ENG_fenix9.png" width="184" alt="Settings menu in baby mode"><br>Birth date and name in the menu</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Years_ENG_fenix9.png" width="184" alt="Age from the first birthday on"><br>From the first birthday on</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Question_ENG_fenix9.png" width="184" alt="Is your baby here?"><br>Question from the due date on</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Menu_ENG_fenix9.png" width="184" alt="Settings menu in baby mode"><br>Birth date and name in the menu</td>
   </tr>
 </table>
 
@@ -41,8 +41,8 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Setup_Welcome_ENG_fenix9.png" width="184" alt="Welcome screen"><br>First start</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Setup_AllSet_ENG_fenix9.png" width="184" alt="Setup summary"><br>Summary after setting the date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Setup_Welcome_ENG_fenix9.png" width="184" alt="Welcome screen"><br>First start</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Setup_AllSet_ENG_fenix9.png" width="184" alt="Setup summary"><br>Summary after setting the date</td>
   </tr>
 </table>
 
@@ -50,9 +50,9 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Main_DEU_fenix9.png" width="184" alt="Main page in German"><br>Main page, started week (SSW)</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Size_DEU_fenix9.png" width="184" alt="Size comparison in German"><br>Size comparison</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Main_DEU_venu4.png" width="167" alt="Baby mode in German on a Venu 4"><br>Baby mode on a Venu 4</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Main_DEU_fenix9.png" width="184" alt="Main page in German"><br>Main page, started week (SSW)</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Size_DEU_fenix9.png" width="184" alt="Size comparison in German"><br>Size comparison</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.3/Baby_Main_DEU_venu4.png" width="167" alt="Baby mode in German on a Venu 4"><br>Baby mode on a Venu 4</td>
   </tr>
 </table>
 
@@ -71,7 +71,7 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - New pregnancy from the baby mode menu: clears the birth and the name and starts the setup assistant again
 - Available in 6 languages (GER/ENG/ESP/ITA/FRE/Simplified Chinese)
 
-## What's new in 3.2
+## What's new in 3.3
 
 - New design in the look of the Pregnancy watch face: week in large digits next to an illustration, trimester, countdown and due date on the main page
 - All illustrations and icons redrawn, only with colors of the 64-color MIP palette, so they show without grain on every display; new app icon

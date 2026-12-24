@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für Version 3.2
+# Connect IQ Store – Texte für Version 3.3
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
@@ -39,7 +39,7 @@ The widget is free. If you like it, you can support me with a donation: https://
 
 **What's new**
 ```
-V3.2
+V3.3
 • New design, matching the Pregnancy watch face
 • All fruits, vegetables and icons redrawn, clear and colorful on every display
 • The ring shows the time still to come in darker colors and grows every day, a white dot marks today
@@ -96,7 +96,7 @@ Das Widget ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende 
 
 **Neuigkeiten**
 ```
-V3.2
+V3.3
 • Neues Design, passend zum Schwangerschafts-Watchface
 • Alle Früchte, Gemüse und Icons neu gezeichnet, klar und farbig auf jedem Display
 • Der Ring zeigt die kommende Zeit in dunkleren Farben und wächst jeden Tag, ein weißer Punkt markiert heute
@@ -153,7 +153,7 @@ Le widget est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 
 **Nouveautés**
 ```
-V3.2
+V3.3
 • Nouveau design, assorti au cadran de grossesse
 • Tous les fruits, légumes et icônes redessinés, nets et colorés sur chaque écran
 • L'anneau montre le temps à venir en couleurs plus sombres et grandit chaque jour, un point blanc marque aujourd'hui
@@ -211,7 +211,7 @@ Il widget è gratuito. Se ti piace, puoi sostenermi con una donazione: https://w
 
 **Novità**
 ```
-V3.2
+V3.3
 • Nuovo design, abbinato al quadrante per la gravidanza
 • Tutti i frutti, gli ortaggi e le icone ridisegnati, nitidi e colorati su ogni display
 • L'anello mostra il tempo che manca in colori più scuri e cresce ogni giorno, un punto bianco segna oggi
@@ -268,7 +268,7 @@ El widget es gratuito. Si te gusta, puedes apoyarme con una donación: https://w
 
 **Novedades**
 ```
-V3.2
+V3.3
 • Nuevo diseño, a juego con la esfera de embarazo
 • Todas las frutas, verduras e iconos redibujados, claros y coloridos en cualquier pantalla
 • El anillo muestra el tiempo que falta en colores más oscuros y crece cada día, un punto blanco marca el día de hoy
@@ -325,7 +325,7 @@ V3.1
 
 **新功能**
 ```
-V3.2
+V3.3
 • 全新设计，与孕期表盘风格一致
 • 所有水果、蔬菜和图标均重新绘制，在各种屏幕上都清晰鲜艳
 • 圆环以较暗的颜色显示剩余时间，并且每天增长，白点标记今天

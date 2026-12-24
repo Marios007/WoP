@@ -1,12 +1,12 @@
 """Hero images (1440x720) that explain the widget, in English and German, in the look of the
 hero of the Pregnancy watch face.
 Usage: python screenshots/make_hero.py   (needs Pillow and Microsoft Edge to render the page)
-Uses the framed watches in screenshots/ConnectIQ/3.2, writes ConnectIQ/3.2/store/Hero*_1440x720.png"""
+Uses the framed watches in screenshots/ConnectIQ/3.3, writes ConnectIQ/3.3/store/Hero*_1440x720.png"""
 import math, os, pathlib, subprocess, tempfile
 from PIL import Image, ImageChops, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent
-SHOTS = ROOT / "ConnectIQ" / "3.2"
+SHOTS = ROOT / "ConnectIQ" / "3.3"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 INK, LINE, BACK = "#FFFFFF", "#A79FBD", "#0D0916"
 ICONS = ROOT.parent / "resources" / "drawables" / "IconSize"
