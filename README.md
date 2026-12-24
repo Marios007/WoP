@@ -1,11 +1,11 @@
 ## Pregnancy Widget for Garmin Watches
 
-Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, the baby's size and weight and a size comparison with fruit and vegetables. After the birth it shows the age of your baby in days, weeks and months, from the first birthday on in years and months.
+Shows the current week of pregnancy, the trimester and the days until the due date, with a glance, and a fruit or vegetable as big as the baby with its length and weight. After the birth it shows the age of your baby in days, weeks and months, from the first birthday on in years and months.
 
 <p align="center">
-  <img src="screenshots/ConnectIQ/3.0/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
-  <img src="screenshots/ConnectIQ/3.0/Main_ENG_forerunner265.png" width="207" alt="Main page on a Forerunner 265">
-  <img src="screenshots/ConnectIQ/3.0/Main_ENG_venu4.png" width="192" alt="Main page on a Venu 4">
+  <img src="screenshots/ConnectIQ/3.2/Main_ENG_fenix9.png" width="212" alt="Main page on a fēnix 9">
+  <img src="screenshots/ConnectIQ/3.2/Size_ENG_forerunner265.png" width="207" alt="Size comparison on a Forerunner 265">
+  <img src="screenshots/ConnectIQ/3.2/Baby_Main_ENG_venu4.png" width="192" alt="Baby mode on a Venu 4">
 </p>
 
 Get it in the Connect IQ Store:
@@ -17,9 +17,8 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Main_ENG_fenix9.png" width="184" alt="Main page"><br>Week, trimester and countdown</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Page2_ENG_fenix9.png" width="184" alt="Size and weight"><br>Size and weight</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Page3_ENG_fenix9.png" width="184" alt="Size comparison"><br>Size comparison</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Main_ENG_fenix9.png" width="184" alt="Main page"><br>Week, trimester, countdown and due date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Size_ENG_fenix9.png" width="184" alt="Size comparison"><br>Size comparison, length and weight</td>
   </tr>
 </table>
 
@@ -27,14 +26,14 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Main_ENG_fenix9.png" width="184" alt="Age of the baby"><br>Age in days, weeks and months</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Anniversary_ENG_fenix9.png" width="184" alt="Month anniversary"><br>Month anniversary</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Birth_ENG_fenix9.png" width="184" alt="Birth page"><br>Birth date, week and due date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Main_ENG_fenix9.png" width="184" alt="Age of the baby"><br>Age in days, weeks and months</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Anniversary_ENG_fenix9.png" width="184" alt="Month anniversary"><br>Month anniversary</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Birth_ENG_fenix9.png" width="184" alt="Birth page"><br>Birth date, week and due date</td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Question_ENG_fenix9.png" width="184" alt="Is your baby here?"><br>Question from the due date on</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Menu_ENG_fenix9.png" width="184" alt="Settings menu in baby mode"><br>Birth date and name in the menu</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.1/Baby_Main_DEU_venu4.png" width="167" alt="Baby mode in German on a Venu 4"><br>German, Venu 4</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Years_ENG_fenix9.png" width="184" alt="Age from the first birthday on"><br>From the first birthday on</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Question_ENG_fenix9.png" width="184" alt="Is your baby here?"><br>Question from the due date on</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Menu_ENG_fenix9.png" width="184" alt="Settings menu in baby mode"><br>Birth date and name in the menu</td>
   </tr>
 </table>
 
@@ -42,17 +41,18 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Setup_Welcome_ENG_fenix9.png" width="184" alt="Welcome screen"><br>First start</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Setup_AllSet_ENG_fenix9.png" width="184" alt="Setup summary"><br>Summary after setting the date</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Setup_Welcome_ENG_fenix9.png" width="184" alt="Welcome screen"><br>First start</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Setup_AllSet_ENG_fenix9.png" width="184" alt="Setup summary"><br>Summary after setting the date</td>
   </tr>
 </table>
 
-### Glance and German
+### German
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Glance_DEU_fenix9.png" width="184" alt="Glance in German"><br>Glance</td>
-    <td align="center"><img src="screenshots/ConnectIQ/3.0/Main_DEU_fenix9.png" width="184" alt="Main page in German"><br>Main page, started week (SSW)</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Main_DEU_fenix9.png" width="184" alt="Main page in German"><br>Main page, started week (SSW)</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Size_DEU_fenix9.png" width="184" alt="Size comparison in German"><br>Size comparison</td>
+    <td align="center"><img src="screenshots/ConnectIQ/3.2/Baby_Main_DEU_venu4.png" width="167" alt="Baby mode in German on a Venu 4"><br>Baby mode on a Venu 4</td>
   </tr>
 </table>
 
@@ -62,8 +62,8 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - Set the due date or the first day of the last period, inside the widget menu or on the phone; the other date is calculated automatically
 - Countdown to the due date; after the due date the days overdue are shown (up to 42+0)
 - Glance view with trimester progress bar, current week and countdown
-- Information about current size and weight, and a size comparison with fruit and vegetables
-- Three pages with page indicator (on watches with Connect IQ 3.4 or newer)
+- Size comparison with fruit and vegetables, with the length and weight of the baby
+- Two pages with page indicator (on watches with Connect IQ 3.4 or newer)
 - Week counting style selectable: started week (6W+3 = week 7, German SSW) or completed weeks (6W+3 = week 6); the default depends on the watch language
 - Start of the 2nd and 3rd trimester adjustable
 - Baby mode after the birth: age of the baby in days, weeks and months (from the first birthday on in years and months), the current year of life as a ring, a page about the birth
@@ -71,11 +71,19 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - New pregnancy from the baby mode menu: clears the birth and the name and starts the setup assistant again
 - Available in 6 languages (GER/ENG/ESP/ITA/FRE/Simplified Chinese)
 
+## What's new in 3.2
+
+- New design in the look of the Pregnancy watch face: week in large digits next to an illustration, trimester, countdown and due date on the main page
+- All illustrations and icons redrawn, only with colors of the 64-color MIP palette, so they show without grain on every display; new app icon
+- The ring grows every day; the time still to come is shown in darker trimester colors, a white dot marks today
+- Size comparison, length and weight are together on one page
+- New glance
+
 ## What's new in 3.1
 
 - Baby mode: once the baby is here, the widget shows its age ("45 days old", "6 weeks 3 days", "1 month 15 days"); from the first birthday on years and months ("1 year", "2 months 5 days"), also in the glance
 - The ring shows the current year of life in 12 monthly segments; every month anniversary is highlighted ("3 months old today!")
-- Second page looks back at the birth: date, week of pregnancy and how many days early or late
+- The second page looks back at the birth: date, week of pregnancy and how many days early or late
 - From the due date on the widget asks "Is your baby here?" (at most once a day); the birth can also be entered in the settings menu or in the Connect IQ app, and undone ("Back to pregnancy")
 - Name of the baby: can be set already during the pregnancy, on the watch or in the Connect IQ app; after the birth the widget offers to enter it
 - "New pregnancy" in the baby mode menu for the next child: after a confirmation the birth and the name are cleared and the setup assistant starts; week counting and trimester settings are kept

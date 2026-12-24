@@ -101,6 +101,7 @@ class WoPcalcDates {
     //! :dayInWeek  day within the current week
     //! :week       the number to display, depending on the weekSetting
     //! :trimester  1-3, 0 if not valid
+    //! :angle      today on the ring, :tri2angle / :tri3angle start of the trimesters (90 = top, clockwise)
     function getDates(){
         var countdown = daysBetween(getToday(), getDateOfBirth());
         var daysPregnant = PREGNANCY_DAYS - countdown;
@@ -113,9 +114,11 @@ class WoPcalcDates {
         var wopWeek = completedWeeks + 1;
         var week = (Properties.getValue("weekSetting") == 1) ? wopWeek : completedWeeks;
         var trimester = valid ? getTrimester(wopWeek) : 0;
-        var angle = getAngle(wopWeek > 40 ? 40 : wopWeek); // full circle from week 40 on, also when overdue
-        var tri2angle = getAngle(Properties.getValue("trimester2start"));
-        var tri3angle = getAngle(Properties.getValue("trimester3start"));
+        // the ring grows every day and is full from the due date on, also when overdue
+        var angle = 90 - (daysPregnant > PREGNANCY_DAYS ? PREGNANCY_DAYS : daysPregnant) * 360 / PREGNANCY_DAYS;
+        // a trimester starts with the beginning of its first week
+        var tri2angle = getAngle(Properties.getValue("trimester2start") - 1);
+        var tri3angle = getAngle(Properties.getValue("trimester3start") - 1);
         _weeksDict = {
             :valid => valid, :countdown => countdown,
             :week => week, :wopWeek => wopWeek, :exactWeek => completedWeeks, :dayInWeek => dayInWeek, :trimester => trimester,
@@ -181,10 +184,9 @@ class WoPcalcDates {
         return 3;
     }
 
-    //convert week to an angle to draw the arc
+    //! completed weeks -> angle on the ring (40 weeks = 360 degrees)
     function getAngle(week) {
-        var weekAsAngle = (90-week*9)%360;
-        return weekAsAngle;
+        return 90 - week * 9;
     }
 }
 
@@ -204,10 +206,15 @@ function babyName() as Lang.String? {
     return null;
 }
 
-//! week line from the localized pattern Rez.Strings.weekFormat, e.g. "Week 30 (29w 3d)"
-//! or "30. SSW (29W + 3)" ($1$ = displayed week, $2$ = completed weeks, $3$ = days);
-//! shared by the main page, the setup summary and the glance
+//! the week as large text and small unit, e.g. ["30+4", "weeks"] or ["30+4", "31. SSW"] when the
+//! started week is counted; shared by the main page, the setup summary and the glance
+//! @param dates :week (displayed week), :exactWeek (completed weeks) and :dayInWeek
 (:glance)
-function weekLine(dates, format as Lang.String) as Lang.String {
-    return Lang.format(format, [dates.get(:week), dates.get(:exactWeek), dates.get(:dayInWeek)]);
+function weekTexts(dates as Lang.Dictionary) as Lang.Array<Lang.String> {
+    var started = Properties.getValue("weekSetting") == 1;
+    return [
+        dates.get(:exactWeek) + "+" + dates.get(:dayInWeek),
+        started ? Lang.format(WatchUi.loadResource(Rez.Strings.weekUnitStarted) as Lang.String, [dates.get(:week)])
+            : WatchUi.loadResource(Rez.Strings.weekUnit) as Lang.String
+    ] as Lang.Array<Lang.String>;
 }

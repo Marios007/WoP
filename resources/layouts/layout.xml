@@ -1,147 +1,10 @@
 <layouts>
-    <!-- icons: SVG scaled relative to the screen (15% / 12% = 40 / 32 px on a 260 px screen) -->
-    <layout id="MainLayout">
-        <bitmap id="mainIcon" x="center" y="7%" filename="../drawables/woman_pregnant_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
-        <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="25%" width="80%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="week" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="40%" width="90%" height="40%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="trimester" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="55%" width="80%" height="40%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="countdown" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="70%" width="71%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-    </layout>
-
-    <layout id="SecondPageLayout">
-        <bitmap id="fetusIcon" x="center" y="10%" filename="../drawables/baby_fetus_pregnancy_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
-        <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="30%" width="80%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <bitmap id="rulerIcon" x="25%" y="50%" filename="../drawables/ruler_icon.svg" scaleX="12%" scaleY="12%" scaleRelativeTo="screen" />
-        <text-area id="sizeBaby" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_LEFT" text="" x="45%" y="50%" width="90%" height="40%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-            </fonts>
-        </text-area>
-        <bitmap id="scaleIcon" x="25%" y="70%" filename="../drawables/9035543_scale_outline_icon_white.svg" scaleX="12%" scaleY="12%" scaleRelativeTo="screen" />
-        <text-area id="weightBaby" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_LEFT" text="" x="45%" y="70%" width="90%" height="40%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-            </fonts>
-        </text-area>
-    </layout>
-
-
-    <layout id="ThirdPageLayout">
-        <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="11%" width="58%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-
-        <text-area id="textSizeName" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="70%" width="75%" height="22%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-    </layout>
-
-
-    <!-- baby mode, page 1: age of the baby (same grid as MainLayout); the middle lines are one
-         line high, so a long text falls back to a smaller font instead of wrapping into the next line -->
-    <layout id="BabyLayout">
-        <bitmap id="babyIcon" x="center" y="7%" filename="../drawables/IconSize/baby.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
-        <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="25%" width="80%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="days" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="40%" width="90%" height="15%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="weeks" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="55%" width="85%" height="15%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="months" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="70%" width="71%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-    </layout>
-
-    <!-- baby mode, page 2: looking back at the birth -->
-    <layout id="BirthLayout">
-        <bitmap id="babyIcon" x="center" y="7%" filename="../drawables/IconSize/baby.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
-        <text-area id="textTop" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.bornOn" x="center" y="25%" width="80%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="date" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="40%" width="90%" height="15%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="week" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="55%" width="85%" height="15%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="due" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="70%" width="71%" height="20%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-    </layout>
 
     <!-- question at app start from the due date on: is the baby here? -->
     <layout id="BornQuestionLayout">
-        <bitmap id="babyIcon" x="center" y="8%" filename="../drawables/IconSize/baby.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
-        <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.bornQuestion" x="center" y="30%" width="80%" height="40%">
+        <bitmap id="babyIcon" x="center" y="15%" filename="../drawables/IconSize/baby.svg" dithering="none" scaleX="30%" scaleRelativeTo="screen" />
+        <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.bornQuestion" x="center" y="48%" width="82%" height="27%">
             <fonts>
-                <font>Gfx.FONT_SYSTEM_MEDIUM</font>
                 <font>Gfx.FONT_SYSTEM_SMALL</font>
                 <font>Gfx.FONT_SYSTEM_TINY</font>
             </fonts>
@@ -155,7 +18,7 @@
 
     <!-- setup: welcome screen (first start without a date) -->
     <layout id="SetupWelcomeLayout">
-        <bitmap id="welcomeIcon" x="center" y="8%" filename="../drawables/woman_pregnant_icon.svg" scaleX="15%" scaleY="15%" scaleRelativeTo="screen" />
+        <bitmap id="welcomeIcon" x="center" y="9%" filename="../drawables/woman_pregnant_icon.svg" dithering="none" scaleY="16%" scaleRelativeTo="screen" />
         <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupWelcome" x="center" y="25%" width="66%" height="13%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_SMALL</font>
@@ -170,41 +33,6 @@
             </fonts>
         </text-area>
         <text-area id="hint" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupHint" x="center" y="77%" width="76%" height="12%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-    </layout>
-
-    <!-- setup: summary (last step) -->
-    <layout id="SetupDoneLayout">
-        <!-- heights fit the large fonts of the FR645M (xtiny 26 px on a 240 px screen) -->
-        <text-area id="title" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="17%" width="60%" height="14%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="week" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="31%" width="85%" height="14%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="dueLabel" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.datePickerTitle" x="center" y="46%" width="80%" height="13%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_XTINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="dueDate" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" text="" x="center" y="57%" width="80%" height="14%">
-            <fonts>
-                <font>Gfx.FONT_SYSTEM_SMALL</font>
-                <font>Gfx.FONT_SYSTEM_TINY</font>
-            </fonts>
-        </text-area>
-        <text-area id="hint" color="Graphics.COLOR_LT_GRAY" justification="Graphics.TEXT_JUSTIFY_CENTER" text="@Strings.setupHint" x="center" y="74%" width="76%" height="13%">
             <fonts>
                 <font>Gfx.FONT_SYSTEM_XTINY</font>
             </fonts>

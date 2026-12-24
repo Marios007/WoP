@@ -1,137 +1,78 @@
 import Toybox.Graphics;
+import Toybox.Lang;
 import Toybox.WatchUi;
-using Toybox.Lang;
 import Toybox.Application.Properties;
 
+//! page 1: week of pregnancy, trimester, countdown and due date
 class WoPView extends WatchUi.View {
 
-    private var _textTop;
-    private var _currentWoP;
-    private var _currentWoPLabel;
-    private var _countdownDaysLabel;
-    private var _trimesterLabel;
-    private var center_x;
-    private var center_y;
-    private var _trimester;
-    private var calculator;
-    private var drawer;
-    private var _strTextTop;
-    private var _strDemo;
-    private var _strCountdown1;
-    private var _strCountdown2;
-    private var _strCountdown3;
-    private var _strDueToday;
-    private var _strOverdueDays;
-    private var _strOverdueDay;
-    private var _strWeekFormat;
-    private var _strTri1;
-    private var _strTri2;
-    private var _strTri3;
-    private var _strWrongDate1;
-    private var _strWrongDate2;
-    private var _strWrongDate3;
-    private var _strBornQuestion;
-    private var _strBornMenuHint;
+    private var _calc;
+    private var _drawer as WoPDrawer;
+    private var _image as BitmapResource?;
 
-    function initialize(mCalc, mDrawer) {
-        drawer = mDrawer;
-        calculator = mCalc;
+    function initialize(calc, drawer) {
         View.initialize();
+        _calc = calc;
+        _drawer = drawer;
     }
 
-    // Load your resources here
-    function onLayout(dc) as Void {
-        setLayout(Rez.Layouts.MainLayout(dc));
-        _textTop = findDrawableById("textTop");
-        _currentWoPLabel = findDrawableById("week");
-        _countdownDaysLabel = findDrawableById("countdown");
-        _trimesterLabel = findDrawableById("trimester");
-        center_x = dc.getWidth()/2;
-        center_y = dc.getHeight()/2;
-        _strTextTop    = WatchUi.loadResource(Rez.Strings.text_top);
-        _strDemo       = WatchUi.loadResource(Rez.Strings.demoHint);
-        _strCountdown1 = WatchUi.loadResource(Rez.Strings.text_countdown1);
-        _strCountdown2 = WatchUi.loadResource(Rez.Strings.text_countdown2);
-        _strCountdown3 = WatchUi.loadResource(Rez.Strings.text_countdown3);
-        _strDueToday   = WatchUi.loadResource(Rez.Strings.text_due_today);
-        _strOverdueDays = WatchUi.loadResource(Rez.Strings.text_overdue_days);
-        _strOverdueDay = WatchUi.loadResource(Rez.Strings.text_overdue_day);
-        _strWeekFormat = WatchUi.loadResource(Rez.Strings.weekFormat);
-        _strTri1       = WatchUi.loadResource(Rez.Strings.trimester1);
-        _strTri2       = WatchUi.loadResource(Rez.Strings.trimester2);
-        _strTri3       = WatchUi.loadResource(Rez.Strings.trimester3);
-        _strWrongDate1 = WatchUi.loadResource(Rez.Strings.text_wrong_date1);
-        _strWrongDate2 = WatchUi.loadResource(Rez.Strings.text_wrong_date2);
-        _strWrongDate3 = WatchUi.loadResource(Rez.Strings.text_wrong_date3);
-        _strBornQuestion = WatchUi.loadResource(Rez.Strings.bornQuestion);
-        _strBornMenuHint = WatchUi.loadResource(Rez.Strings.bornMenuHint);
+    function onLayout(dc as Dc) as Void {
+        _image = WatchUi.loadResource(Rez.Drawables.woman) as BitmapResource;
     }
 
-    //! recalculate all values and set the texts; called on every update so that
-    //! changes from the phone app and the change of day show up immediately
-    private function refresh() as Void {
-        _currentWoP = calculator.getDates();
-        // no date set yet -> point out that the demo date is shown
-        if (Properties.getValue("dateSet") == 0) {
-            _textTop.setColor(Graphics.COLOR_ORANGE);
-            _textTop.setText(_strDemo);
-        } else {
-            _textTop.setColor(Graphics.COLOR_WHITE);
-            _textTop.setText(_strTextTop);
-        }
-        _countdownDaysLabel.setText(countdownText(_currentWoP.get(:countdown)));
-        _currentWoPLabel.setText($.weekLine(_currentWoP, _strWeekFormat));
-
-        _trimester = _currentWoP.get(:trimester);
-        switch (_trimester){
-            case 1:
-                _trimesterLabel.setColor($.TRI1_COLOR);
-                _trimesterLabel.setText(_strTri1);
-                break;
-            case 2:
-                _trimesterLabel.setColor($.TRI2_COLOR);
-                _trimesterLabel.setText(_strTri2);
-                break;
-            case 3:
-                _trimesterLabel.setColor($.TRI3_COLOR);
-                _trimesterLabel.setText(_strTri3);
-                break;
-            case 0 :
-                _trimesterLabel.setColor(Graphics.COLOR_WHITE);
-                _textTop.setText("");
-                if (_currentWoP.get(:countdown) < 0 && Properties.getValue("dateSet") == 1) {
-                    // more than 2 weeks past the due date: the baby is most likely here
-                    _currentWoPLabel.setText(_strBornQuestion);
-                    _trimesterLabel.setText("");
-                    _countdownDaysLabel.setText(_strBornMenuHint);
-                } else {
-                    _currentWoPLabel.setText(_strWrongDate1);
-                    _trimesterLabel.setText(_strWrongDate2);
-                    _countdownDaysLabel.setText(_strWrongDate3);
-                }
-                break;
-        }
+    private function str(id as ResourceId) as String {
+        return WatchUi.loadResource(id) as String;
     }
 
-    //! "196 days remaining", "1 day remaining", "due date today", "3 days overdue"
-    private function countdownText(days as Lang.Number) as Lang.String {
-        if (days > 1) {
-            return _strCountdown1 + days + _strCountdown2;
-        } else if (days == 1) {
-            return _strCountdown1 + days + _strCountdown3;
+    //! "68 days to go", "1 day to go", "Due date is today!", "3 days overdue"
+    private function countdownText(days as Number) as String {
+        if (days > 0) {
+            return str(Rez.Strings.text_countdown1) + days
+                + str((days == 1) ? Rez.Strings.text_countdown3 : Rez.Strings.text_countdown2);
         } else if (days == 0) {
-            return _strDueToday;
-        } else if (days == -1) {
-            return Lang.format(_strOverdueDay, [-days]);
+            return str(Rez.Strings.text_due_today);
         }
-        return Lang.format(_strOverdueDays, [-days]);
+        return Lang.format(str((days == -1) ? Rez.Strings.text_overdue_day : Rez.Strings.text_overdue_days), [-days]);
     }
 
-    // Update the view
-    function onUpdate(dc) as Void {
-        refresh();
-        // Call the parent onUpdate function to redraw the layout
-        View.onUpdate(dc);
-        drawer.drawStatusCircle(dc, center_x, center_y, _trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
+    //! recalculated on every update, so that changes from the phone app and the change of day
+    //! show up immediately
+    function onUpdate(dc as Dc) as Void {
+        var dates = _calc.getDates() as Dictionary;
+        var trimester = dates[:trimester] as Number;
+        _drawer.clear(dc);
+        _drawer.drawPregnancyRing(dc, dates);
+        if (trimester == 0) {
+            drawHint(dc, dates[:countdown] as Number);
+            return;
+        }
+
+        if (Properties.getValue("dateSet") == 0) {
+            // no date set yet -> point out that the demo date is shown
+            _drawer.drawLabel(dc, str(Rez.Strings.demoHint), Graphics.COLOR_ORANGE);
+        } else {
+            _drawer.drawLabel(dc, str(Rez.Strings.text_top), Graphics.COLOR_LT_GRAY);
+        }
+        var names = [Rez.Strings.trimester1, Rez.Strings.trimester2, Rez.Strings.trimester3] as Array<ResourceId>;
+        var week = $.weekTexts(dates);
+        _drawer.drawBody(dc, _image as BitmapResource, week[0], week[1], [
+                [str(names[trimester - 1]), $.trimesterColor(trimester)],
+                [countdownText(dates[:countdown] as Number), Graphics.COLOR_WHITE]
+            ] as Array<Array>,
+            $.formatDate(Properties.getValue("day"), Properties.getValue("month"), Properties.getValue("year")));
+    }
+
+    //! no valid due date: the illustration and what to do
+    private function drawHint(dc as Dc, countdown as Number) as Void {
+        var h = dc.getHeight();
+        var image = _image as BitmapResource;
+        dc.drawBitmap((dc.getWidth() - image.getWidth()) / 2, h * 0.31 - image.getHeight() / 2, image);
+        if (countdown < 0 && Properties.getValue("dateSet") == 1) {
+            // more than 2 weeks past the due date: the baby is most likely here
+            _drawer.drawLine(dc, h * 0.56, str(Rez.Strings.bornQuestion), Graphics.COLOR_WHITE, _drawer.LINE_FONTS);
+            _drawer.drawLine(dc, h * 0.72, str(Rez.Strings.bornMenuHint), Graphics.COLOR_LT_GRAY, [Graphics.FONT_XTINY] as Array<FontDefinition>);
+        } else {
+            _drawer.drawLine(dc, h * 0.60, str(Rez.Strings.size43), Graphics.COLOR_WHITE, _drawer.LINE_FONTS);
+        }
     }
 }

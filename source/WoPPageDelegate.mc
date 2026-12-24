@@ -1,10 +1,10 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-//! number of pages: pregnancy 0 = week/trimester, 1 = size/weight, 2 = size comparison;
+//! number of pages: pregnancy 0 = week/trimester, 1 = size comparison, length and weight;
 //! baby mode 0 = age, 1 = birth
 function pageCount() as Number {
-    return $.isBorn() ? 2 : 3;
+    return 2;
 }
 
 //! the main pages: a ViewLoop with page indicator where available (API 3.4+),
@@ -37,12 +37,8 @@ function createPage(page as Number, calc, drawer, loop as WeakReference?) as Arr
     var view;
     if ($.isBorn()) {
         view = (page == 0) ? new BabyView(calc, drawer) : new BirthView(calc, drawer);
-    } else if (page == 0) {
-        view = new WoPView(calc, drawer);
-    } else if (page == 1) {
-        view = new WoPView2(calc, drawer);
     } else {
-        view = new WoPView3(calc, drawer);
+        view = (page == 0) ? new WoPView(calc, drawer) : new WoPView2(calc, drawer);
     }
     return [view, new WoPPageDelegate(page, calc, drawer, loop)];
 }

@@ -19,6 +19,8 @@ class SetupWelcomeView extends WatchUi.View {
 
     function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
+        // the empty ring of the pregnancy, it fills up with the date
+        new WoPDrawer().drawPregnancyRing(dc, {:trimester => 0, :tri2angle => -18, :tri3angle => -162});
         $.drawStartHint(dc);
     }
 }
@@ -43,7 +45,7 @@ class SetupWelcomeDelegate extends WatchUi.BehaviorDelegate {
     }
 }
 
-//! short arc next to the START button (2 o'clock) on round watches
+//! short arc inside the ring, next to the START button (2 o'clock) on round watches
 function drawStartHint(dc as Dc) as Void {
     if (System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_ROUND) {
         return;
@@ -52,8 +54,7 @@ function drawStartHint(dc as Dc) as Void {
         dc.setAntiAlias(true);
     }
     var center = dc.getWidth() / 2;
-    var pen = center / 12;
-    dc.setPenWidth(pen);
-    dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
-    dc.drawArc(center, center, center - pen / 2 - 1, Graphics.ARC_COUNTER_CLOCKWISE, 20, 40);
+    dc.setPenWidth((center < 130) ? 4 : center / 32);
+    dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+    dc.drawArc(center, center, center * 0.87, Graphics.ARC_COUNTER_CLOCKWISE, 20, 40);
 }

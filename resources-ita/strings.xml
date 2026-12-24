@@ -11,17 +11,15 @@
     <string id="trimester3_settings">Inizio trimestre 3</string>
     <string id="about_by">di</string>
     <string id="info">Informazioni</string>
-    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
-    <string id="weekFormat" scope="glance">$1$ª SG ($2$S + $3$)</string>
+    <!-- week: "30+4" with a small unit behind it; $1$ = started week, if started weeks are counted -->
+    <string id="weekUnit" scope="glance">sett.</string>
+    <string id="weekUnitStarted" scope="glance">$1$ª sett.</string>
     <string id="text_top">Settimana attuale</string>
     <string id="demoHint">Dati demo</string>
     <string id="weekLabel">Settimana</string>
     <string id="text_countdown1"></string>
     <string id="text_countdown2"> giorni rimanenti</string>
     <string id="text_countdown3"> giorno rimanente</string>
-    <string id="text_wrong_date1">Per favore</string>
-    <string id="text_wrong_date2">inserisci una data</string>
-    <string id="text_wrong_date3">valida</string>
     <string id="trimester1">1° trimestre</string>
     <string id="trimester2">2° trimestre</string>
     <string id="trimester3">3° trimestre</string>
@@ -33,6 +31,7 @@
     <string id="dateSeparator">-</string>
     <!-- $1$ = day, $2$ = month name, $3$ = year -->
     <string id="dateFormat">$1$ $2$ $3$</string>
+    <string id="dateShort">$1$ $2$</string>
     <string id="month01">Gen</string>
     <string id="month02">Feb</string>
     <string id="month03">Mar</string>
@@ -62,9 +61,6 @@
     <string id="SettingsArea1Text">Conta solo le settimane complete: 6 settimane + 3 giorni viene mostrato come 6ª SG</string>
     <string id="SettingsTri2">Inizio del 2° trimestre</string>
     <string id="SettingsTri3">Inizio del 3° trimestre</string>
-
-    <!-- SecondPage -->
-    <string id="text_top_page2">Dimensioni/peso</string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Il tuo bambino ora è grande come</string>
@@ -156,8 +152,8 @@
     <string id="bornMenuHint">Inseriscilo nel menu</string>
     <string id="babyTop">Il tuo bebè ha</string>
     <!-- $1$ = number of days; babyToday: $1$ = e.g. "3 months" -->
-    <string id="babyDaysOld">$1$ giorni</string>
-    <string id="babyDayOld">1 giorno</string>
+    <string id="babyDaysUnit">giorni</string>
+    <string id="babyDayUnit">giorno</string>
     <string id="babyToday">Oggi $1$!</string>
     <string id="unitDay">giorno</string>
     <string id="unitDays">giorni</string>

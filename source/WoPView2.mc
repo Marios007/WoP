@@ -1,49 +1,58 @@
 import Toybox.Graphics;
-import Toybox.WatchUi;
 import Toybox.Lang;
+import Toybox.WatchUi;
 
-//! page 2: size and weight of the baby
+//! page 2: size comparison with a fruit or vegetable, length and weight of the baby
 class WoPView2 extends WatchUi.View {
 
-    private var center_x;
-    private var center_y;
-    private var _currentWoP;
-    private var _sizeBaby;
-    private var _weightBaby;
-    private var _trimester;
-    private var calculator;
-    private var drawer;
+    private var _calc;
+    private var _drawer as WoPDrawer;
+    private var _image as BitmapResource?;
+    private var _imageId as ResourceId?;
+    private var _ruler as BitmapResource?;
+    private var _scale as BitmapResource?;
 
-    function initialize(mCalc, mDrawer) {
-        drawer = mDrawer;
-        calculator = mCalc;
+    function initialize(calc, drawer) {
         View.initialize();
+        _calc = calc;
+        _drawer = drawer;
     }
 
-    // Load your resources here
-    function onLayout(dc) as Void {
-        setLayout(Rez.Layouts.SecondPageLayout(dc));
-        center_x = dc.getWidth()/2;
-        center_y = dc.getHeight()/2;
-        _sizeBaby = findDrawableById("sizeBaby");
-        _weightBaby = findDrawableById("weightBaby");
-        (findDrawableById("textTop") as WatchUi.TextArea).setText(WatchUi.loadResource(Rez.Strings.text_top_page2) as String);
+    function onLayout(dc as Dc) as Void {
+        _ruler = WatchUi.loadResource(Rez.Drawables.ruler) as BitmapResource;
+        _scale = WatchUi.loadResource(Rez.Drawables.scale) as BitmapResource;
     }
 
-    //! recalculate the values (called on every update, see WoPView)
-    private function refresh() as Void {
-        _currentWoP = calculator.getDates();
-        var data = $.getStats().getStatsforWeek(_currentWoP.get(:wopWeek), _currentWoP.get(:valid)) as Array;
-        _sizeBaby.setText(data[1]);
-        _weightBaby.setText(data[2]);
-        _trimester = _currentWoP.get(:trimester);
-    }
+    function onUpdate(dc as Dc) as Void {
+        var dates = _calc.getDates() as Dictionary;
+        var data = $.getStats().getStatsforWeek(dates[:wopWeek] as Number, dates[:valid] as Boolean) as Array;
+        if (data[4] != _imageId) {
+            _image = null; // free the old illustration first
+            _imageId = data[4] as ResourceId;
+            _image = WatchUi.loadResource(_imageId as ResourceId) as BitmapResource;
+        }
+        var image = _image as BitmapResource;
+        var h = dc.getHeight();
+        _drawer.clear(dc);
+        _drawer.drawPregnancyRing(dc, dates);
 
-    // Update the view
-    function onUpdate(dc) as Void {
-        refresh();
-        // Call the parent onUpdate function to redraw the layout
-        View.onUpdate(dc);
-        drawer.drawStatusCircle(dc, center_x, center_y, _trimester, _currentWoP.get(:angle),_currentWoP.get(:tri2angle), _currentWoP.get(:tri3angle));
+        // weeks 0-3 ("still too small") and the invalid date row are complete
+        // sentences on their own, so "Your baby is the size of" is left out
+        var week = data[0] as Number;
+        var top = 0;
+        if (week >= 4 && week != 43) {
+            top = _drawer.drawLabel(dc, WatchUi.loadResource(Rez.Strings.firstLine) as String, Graphics.COLOR_LT_GRAY);
+        }
+        // below the label, in the middle of the space above the name
+        var y = h * 0.42;
+        if (top + image.getHeight() / 2 > y) {
+            y = top + image.getHeight() / 2;
+        }
+        dc.drawBitmap((dc.getWidth() - image.getWidth()) / 2, y - image.getHeight() / 2, image);
+        var name = WatchUi.loadResource(data[3] as ResourceId) as String;
+        var lines = _drawer.drawLine(dc, h * 0.655, name, Graphics.COLOR_WHITE, _drawer.LINE_FONTS);
+        if (week != 43) {
+            _drawer.drawValues(dc, h * ((lines == 1) ? 0.78 : 0.805), _ruler as BitmapResource, data[1] as String, _scale as BitmapResource, data[2] as String);
+        }
     }
 }

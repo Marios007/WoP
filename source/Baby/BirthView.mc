@@ -8,8 +8,8 @@ import Toybox.Application.Properties;
 class BirthView extends WatchUi.View {
 
     private var _calc;
-    private var _drawer;
-    private var _age;
+    private var _drawer as WoPDrawer;
+    private var _image as BitmapResource?;
 
     function initialize(calc, drawer) {
         View.initialize();
@@ -18,56 +18,44 @@ class BirthView extends WatchUi.View {
     }
 
     function onLayout(dc as Dc) as Void {
-        setLayout(Rez.Layouts.BirthLayout(dc));
+        _image = WatchUi.loadResource(Rez.Drawables.baby) as BitmapResource;
     }
 
-    //! set the texts on every show: the birth date may have been corrected in the menu
-    function onShow() as Void {
-        var name = $.babyName();
-        (findDrawableById("textTop") as TextArea).setText((name != null)
-            ? Lang.format(WatchUi.loadResource(Rez.Strings.bornOnName) as String, [name])
-            : WatchUi.loadResource(Rez.Strings.bornOn) as String);
-        (findDrawableById("date") as TextArea).setText($.formatDate(Properties.getValue("birthDay"),
-            Properties.getValue("birthMonth"), Properties.getValue("birthYear")));
-        var week = findDrawableById("week") as TextArea;
-        var due = findDrawableById("due") as TextArea;
-        week.setColor($.BABY_COLOR);
-        week.setText("");
-        due.setText("");
-        if (Properties.getValue("dateSet") != 1) {
-            return; // no real due date known (demo data) -> only the birth date
-        }
+    private function str(id as ResourceId) as String {
+        return WatchUi.loadResource(id) as String;
+    }
+
+    //! week of pregnancy at the birth and "3 days late" / "13 days early"; empty if no due date
+    //! is known (demo data) or if it does not belong to this birth (an older child entered
+    //! later, or the due date of the next pregnancy)
+    private function birthLines() as Array<Array> {
         // days after the due date, negative before
-        var late = _calc.daysBetween(_calc.getDateOfBirth(), _calc.getBirthDate());
+        var late = _calc.daysBetween(_calc.getDateOfBirth(), _calc.getBirthDate()) as Number;
         var pregnant = 280 + late;
-        if (pregnant < 0 || pregnant > 300) {
-            // the due date does not belong to this birth (e.g. an older child entered
-            // later, or the due date of the next pregnancy) -> only the birth date
-            return;
+        if (Properties.getValue("dateSet") != 1 || pregnant < 0 || pregnant > 300) {
+            return [] as Array<Array>;
         }
-        var completed = pregnant / 7;
-        var started = (Properties.getValue("weekSetting") == 1);
-        week.setText($.weekLine({:week => started ? completed + 1 : completed,
-            :exactWeek => completed, :dayInWeek => pregnant % 7},
-            WatchUi.loadResource(Rez.Strings.weekFormat) as String));
+        var week = $.weekTexts({:week => pregnant / 7 + 1, :exactWeek => pregnant / 7, :dayInWeek => pregnant % 7});
         var text;
         if (late == 0) {
-            text = WatchUi.loadResource(Rez.Strings.bornOnDue) as String;
-        } else if (late == 1) {
-            text = WatchUi.loadResource(Rez.Strings.bornAfterDue1) as String;
-        } else if (late > 1) {
-            text = Lang.format(WatchUi.loadResource(Rez.Strings.bornAfterDue) as String, [late]);
-        } else if (late == -1) {
-            text = WatchUi.loadResource(Rez.Strings.bornBeforeDue1) as String;
+            text = str(Rez.Strings.bornOnDue);
+        } else if (late > 0) {
+            text = Lang.format(str((late == 1) ? Rez.Strings.bornAfterDue1 : Rez.Strings.bornAfterDue), [late]);
         } else {
-            text = Lang.format(WatchUi.loadResource(Rez.Strings.bornBeforeDue) as String, [-late]);
+            text = Lang.format(str((late == -1) ? Rez.Strings.bornBeforeDue1 : Rez.Strings.bornBeforeDue), [-late]);
         }
-        due.setText(text);
+        return [[week[0] + " " + str(Rez.Strings.weekUnit), $.BABY_COLOR], [text, Graphics.COLOR_WHITE]] as Array<Array>;
     }
 
     function onUpdate(dc as Dc) as Void {
-        _age = _calc.getBabyAge();
-        View.onUpdate(dc);
-        _drawer.drawBabyCircle(dc, dc.getWidth() / 2, dc.getHeight() / 2, _age.get(:fraction));
+        var name = $.babyName();
+        _drawer.clear(dc);
+        _drawer.drawBabyRing(dc, (_calc.getBabyAge() as Dictionary)[:fraction] as Numeric);
+        _drawer.drawLabel(dc, (name != null) ? Lang.format(str(Rez.Strings.bornOnName), [name]) : str(Rez.Strings.bornOn),
+            Graphics.COLOR_LT_GRAY);
+        var month = WatchUi.loadResource($.monthIds()[Properties.getValue("birthMonth") - 1] as ResourceId) as String;
+        _drawer.drawBody(dc, _image as BitmapResource,
+            Lang.format(str(Rez.Strings.dateShort), [Properties.getValue("birthDay"), month]),
+            Properties.getValue("birthYear").toString(), birthLines(), null);
     }
 }

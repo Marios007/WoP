@@ -8,8 +8,7 @@ import Toybox.Application.Properties;
 class SetupDoneView extends WatchUi.View {
 
     private var _calc;
-    private var _drawer;
-    private var _dates;
+    private var _drawer as WoPDrawer;
 
     function initialize(calc, drawer) {
         View.initialize();
@@ -17,33 +16,30 @@ class SetupDoneView extends WatchUi.View {
         _drawer = drawer;
     }
 
-    function onLayout(dc as Dc) as Void {
-        setLayout(Rez.Layouts.SetupDoneLayout(dc));
-    }
-
-    function onShow() as Void {
-        _dates = _calc.getDates();
-        var title = findDrawableById("title") as TextArea;
-        var week = findDrawableById("week") as TextArea;
-        var trimester = _dates.get(:trimester);
-        if (trimester == 0) {
-            // date out of range -> BACK leads to the date picker again
-            title.setColor(Graphics.COLOR_ORANGE);
-            title.setText(WatchUi.loadResource(Rez.Strings.glance_invalid) as String);
-            week.setText("");
-        } else {
-            title.setColor([$.TRI1_COLOR, $.TRI2_COLOR, $.TRI3_COLOR][trimester - 1]);
-            title.setText(WatchUi.loadResource(Rez.Strings.setupDoneTitle) as String);
-            week.setText($.weekLine(_dates, WatchUi.loadResource(Rez.Strings.weekFormat) as String));
-        }
-        (findDrawableById("dueDate") as TextArea).setText($.formatDate(
-            Properties.getValue("day"), Properties.getValue("month"), Properties.getValue("year")));
+    private function str(id as ResourceId) as String {
+        return WatchUi.loadResource(id) as String;
     }
 
     function onUpdate(dc as Dc) as Void {
-        View.onUpdate(dc);
-        _drawer.drawStatusCircle(dc, dc.getWidth() / 2, dc.getHeight() / 2, _dates.get(:trimester),
-            _dates.get(:angle), _dates.get(:tri2angle), _dates.get(:tri3angle));
+        var dates = _calc.getDates() as Dictionary;
+        var trimester = dates[:trimester] as Number;
+        var h = dc.getHeight();
+        var small = [Graphics.FONT_XTINY] as Array<FontDefinition>;
+        _drawer.clear(dc);
+        _drawer.drawPregnancyRing(dc, dates);
+        if (trimester == 0) {
+            // date out of range -> BACK leads to the date picker again
+            _drawer.drawLine(dc, h * 0.28, str(Rez.Strings.glance_invalid), Graphics.COLOR_ORANGE, _drawer.LINE_FONTS);
+        } else {
+            _drawer.drawLine(dc, h * 0.17, str(Rez.Strings.setupDoneTitle), $.trimesterColor(trimester), _drawer.LINE_FONTS);
+            var week = $.weekTexts(dates);
+            _drawer.drawBig(dc, h * 0.35, week[0], week[1]);
+        }
+        _drawer.drawLine(dc, h * 0.52, str(Rez.Strings.datePickerTitle), Graphics.COLOR_LT_GRAY, small);
+        _drawer.drawLine(dc, h * 0.63, $.formatDate(Properties.getValue("day"), Properties.getValue("month"),
+            Properties.getValue("year")), Graphics.COLOR_WHITE, _drawer.LINE_FONTS);
+        _drawer.drawLine(dc, h * 0.79, str(Rez.Strings.setupHint), Graphics.COLOR_LT_GRAY, small);
+        $.drawStartHint(dc);
     }
 }
 

@@ -11,17 +11,15 @@
     <string id="trimester3_settings">Start Trimester 3</string>
     <string id="info">About</string>
     <string id="about_by">by</string>
-    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
-    <string id="weekFormat" scope="glance">Week $1$ ($2$w $3$d)</string>
+    <!-- week: "30+4" with a small unit behind it; $1$ = started week, if started weeks are counted -->
+    <string id="weekUnit" scope="glance">weeks</string>
+    <string id="weekUnitStarted" scope="glance">week $1$</string>
     <string id="text_top">Current week</string>
     <string id="demoHint">Demo data</string>
     <string id="weekLabel">Week</string>
     <string id="text_countdown1"></string>
-    <string id="text_countdown2"> days remaining</string>
-    <string id="text_countdown3"> day remaining</string>
-    <string id="text_wrong_date1">Please</string>
-    <string id="text_wrong_date2">set a valid</string>
-    <string id="text_wrong_date3">due date</string>
+    <string id="text_countdown2"> days to go</string>
+    <string id="text_countdown3"> day to go</string>
     <string id="trimester1">1st trimester</string>
     <string id="trimester2">2nd trimester</string>
     <string id="trimester3">3rd trimester</string>
@@ -33,6 +31,7 @@
     <string id="dateSeparator">-</string>
     <!-- $1$ = day, $2$ = month name, $3$ = year -->
     <string id="dateFormat">$2$ $1$, $3$</string>
+    <string id="dateShort">$2$ $1$</string>
     <string id="month01">Jan</string>
     <string id="month02">Feb</string>
     <string id="month03">Mar</string>
@@ -62,9 +61,6 @@
     <string id="SettingsArea1Text">Counts completed weeks: 6 weeks + 3 days is shown as week 6 (common in English-speaking countries)</string>
     <string id="SettingsTri2">Beginning of 2nd trimester</string>
     <string id="SettingsTri3">Beginning of 3rd trimester</string>
-
-    <!-- SecondPage --> 
-    <string id="text_top_page2">Current size/weight</string>
 
     <!-- ThirdPage -->
     <string id="firstLine">Your baby is the size of</string>
@@ -156,8 +152,8 @@
     <string id="bornMenuHint">Enter it in the menu</string>
     <string id="babyTop">Your baby is</string>
     <!-- $1$ = number of days; babyToday: $1$ = e.g. "3 months" -->
-    <string id="babyDaysOld">$1$ days old</string>
-    <string id="babyDayOld">1 day old</string>
+    <string id="babyDaysUnit">days old</string>
+    <string id="babyDayUnit">day old</string>
     <string id="babyToday">$1$ old today!</string>
     <string id="unitDay">day</string>
     <string id="unitDays">days</string>

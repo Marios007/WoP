@@ -4,53 +4,57 @@
          rendered at 48 px first and get softer on them -->
     <bitmap id="LauncherIcon" filename="woman_pregnant4040.png" />
 
-    <bitmap id="size0" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size1" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size2" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size3" filename="IconSize/sperm.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size4" filename="IconSize/Poppy.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size5" filename="IconSize/sesame_seed.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size6" filename="IconSize/CornKernel_1.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size7" filename="IconSize/blueberry.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size8" filename="IconSize/raspberry.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size9" filename="IconSize/hazelnut.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size10" filename="IconSize/dates.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size11" filename="IconSize/tomato.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size12" filename="IconSize/plum.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size13" filename="IconSize/peach.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size14" filename="IconSize/apple.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size15" filename="IconSize/lemon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size16" filename="IconSize/orange.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size17" filename="IconSize/avocado2.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size18" filename="IconSize/mango.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size19" filename="IconSize/potato.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size20" filename="IconSize/sweet_potato.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size21" filename="IconSize/eggplant.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size22" filename="IconSize/coconut.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size23" filename="IconSize/broccoli.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size24" filename="IconSize/cucumber.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size25" filename="IconSize/red_cabbage.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size26" filename="IconSize/honey_melon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size27" filename="IconSize/cabbage.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size28" filename="IconSize/pineapple.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size29" filename="IconSize/leek.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size30" filename="IconSize/yam.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size31" filename="IconSize/banana.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size32" filename="IconSize/radish.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size33" filename="IconSize/chard.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size34" filename="IconSize/yam_root.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size35" filename="IconSize/winter_melon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size36" filename="IconSize/celery.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size37" filename="IconSize/jackfruit.svg" scaleX="38%" scaleY="38%"/>
-    <bitmap id="size38" filename="IconSize/rhabarber.svg" scaleX="38%" scaleY="38%" /> 
-    <bitmap id="size39" filename="IconSize/pumpkin.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size40" filename="IconSize/watermelon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size41" filename="IconSize/watermelon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size42" filename="IconSize/watermelon.svg" scaleX="38%" scaleY="38%" />
-    <bitmap id="size43" filename="IconSize/baby.svg" scaleX="38%" scaleY="38%" />
+    <!-- size comparison: the same illustrations as in the Pregnancy watch face (drawn by its
+         store/make_icons.py). They only use colors of the 64-color MIP palette, so without
+         dithering they show without grain -->
+    <bitmap id="size0" filename="IconSize/sperm.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size1" filename="IconSize/sperm.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size2" filename="IconSize/sperm.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size3" filename="IconSize/sperm.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size4" filename="IconSize/Poppy.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size5" filename="IconSize/sesame_seed.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size6" filename="IconSize/CornKernel_1.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size7" filename="IconSize/blueberry.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size8" filename="IconSize/raspberry.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size9" filename="IconSize/hazelnut.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size10" filename="IconSize/dates.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size11" filename="IconSize/tomato.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size12" filename="IconSize/plum.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size13" filename="IconSize/peach.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size14" filename="IconSize/apple.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size15" filename="IconSize/lemon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size16" filename="IconSize/orange.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size17" filename="IconSize/avocado2.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size18" filename="IconSize/mango.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size19" filename="IconSize/potato.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size20" filename="IconSize/sweet_potato.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size21" filename="IconSize/eggplant.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size22" filename="IconSize/coconut.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size23" filename="IconSize/broccoli.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size24" filename="IconSize/cucumber.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size25" filename="IconSize/red_cabbage.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size26" filename="IconSize/honey_melon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size27" filename="IconSize/cabbage.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size28" filename="IconSize/pineapple.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size29" filename="IconSize/leek.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size30" filename="IconSize/yam.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size31" filename="IconSize/banana.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size32" filename="IconSize/radish.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size33" filename="IconSize/chard.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size34" filename="IconSize/yam_root.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size35" filename="IconSize/winter_melon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size36" filename="IconSize/celery.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size37" filename="IconSize/jackfruit.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size38" filename="IconSize/rhabarber.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" /> 
+    <bitmap id="size39" filename="IconSize/pumpkin.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size40" filename="IconSize/watermelon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size41" filename="IconSize/watermelon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size42" filename="IconSize/watermelon.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
+    <bitmap id="size43" filename="IconSize/baby.svg" dithering="none" scaleX="29%" scaleRelativeTo="screen" />
 
-
-
-
-
+    <!-- illustrations next to the large number, icons for length and weight -->
+    <bitmap id="woman" filename="woman_pregnant_icon.svg" dithering="none" scaleY="27%" scaleRelativeTo="screen" />
+    <bitmap id="baby" filename="IconSize/baby.svg" dithering="none" scaleX="27%" scaleRelativeTo="screen" />
+    <bitmap id="ruler" filename="ruler_icon.svg" dithering="none" scaleX="8%" scaleRelativeTo="screen" />
+    <bitmap id="scale" filename="scale_icon.svg" dithering="none" scaleX="8%" scaleRelativeTo="screen" />
 </drawables>

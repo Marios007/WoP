@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für Version 3.1
+# Connect IQ Store – Texte für Version 3.2
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
@@ -13,7 +13,7 @@ Pregnancy – Week, Countdown & Baby Size
 
 **Description**
 ```
-Shows your current week of pregnancy, the trimester and the days until the due date. Two more pages show the baby's current size and weight and a fruit or vegetable of the same size. After the birth the widget switches to baby mode and shows the age of your baby.
+Shows your current week of pregnancy, the trimester and the days until the due date. The second page shows a fruit or vegetable as big as your baby, with the baby's length and weight. After the birth the widget switches to baby mode and shows the age of your baby.
 
 At the first start a short assistant helps with the setup: choose the due date or the first day of your last period, the other date is calculated automatically. Everything can be changed later in the widget menu or in the Connect IQ app on your phone.
 
@@ -39,6 +39,14 @@ The widget is free. If you like it, you can support me with a donation: https://
 
 **What's new**
 ```
+V3.2
+• New design, matching the Pregnancy watch face
+• All fruits, vegetables and icons redrawn, clear and colorful on every display
+• The ring shows the time still to come in darker colors and grows every day, a white dot marks today
+• The main page shows the week in large digits and the due date
+• Size comparison, length and weight are now together on one page
+• New glance and new app icon
+
 V3.1
 • Baby mode: after the birth the widget shows the age of your baby in days, weeks and months, from the first birthday on in years and months
 • The ring shows the current year of life in 12 monthly segments, every month anniversary is highlighted
@@ -62,7 +70,7 @@ Schwangerschaft – SSW, Countdown & Babygröße
 
 **Beschreibung**
 ```
-Zeigt die aktuelle Schwangerschaftswoche (SSW), das Trimester und die Tage bis zum Geburtstermin. Zwei weitere Seiten zeigen die aktuelle Größe und das Gewicht des Babys und ein gleich großes Obst oder Gemüse. Nach der Geburt wechselt das Widget in den Baby-Modus und zeigt das Alter deines Babys.
+Zeigt die aktuelle Schwangerschaftswoche (SSW), das Trimester und die Tage bis zum Geburtstermin. Die zweite Seite zeigt ein Obst oder Gemüse, das so groß ist wie dein Baby, dazu Größe und Gewicht des Babys. Nach der Geburt wechselt das Widget in den Baby-Modus und zeigt das Alter deines Babys.
 
 Beim ersten Start hilft ein kurzer Assistent bei der Einrichtung: Wähle den Geburtstermin oder den ersten Tag der letzten Periode, das andere Datum wird automatisch berechnet. Alles lässt sich später im Widget-Menü oder in der Connect IQ App auf dem Handy ändern.
 
@@ -88,6 +96,14 @@ Das Widget ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende 
 
 **Neuigkeiten**
 ```
+V3.2
+• Neues Design, passend zum Schwangerschafts-Watchface
+• Alle Früchte, Gemüse und Icons neu gezeichnet, klar und farbig auf jedem Display
+• Der Ring zeigt die kommende Zeit in dunkleren Farben und wächst jeden Tag, ein weißer Punkt markiert heute
+• Die Hauptseite zeigt die Woche in großen Ziffern und den Geburtstermin
+• Größenvergleich, Größe und Gewicht stehen jetzt zusammen auf einer Seite
+• Neuer Glance und neues App-Icon
+
 V3.1
 • Baby-Modus: Nach der Geburt zeigt das Widget das Alter deines Babys in Tagen, Wochen und Monaten, ab dem ersten Geburtstag in Jahren und Monaten
 • Der Ring zeigt das aktuelle Lebensjahr in 12 Monatssegmenten, jeder Monatstag wird hervorgehoben
@@ -111,7 +127,7 @@ Grossesse – Semaine, terme et taille du bébé
 
 **Description**
 ```
-Affiche la semaine d'aménorrhée (SA) en cours, le trimestre et le nombre de jours jusqu'au terme. Deux autres pages montrent la taille et le poids actuels du bébé ainsi qu'un fruit ou un légume de la même taille. Après la naissance, le widget passe en mode bébé et affiche l'âge de ton bébé.
+Affiche la semaine d'aménorrhée (SA) en cours, le trimestre et le nombre de jours jusqu'au terme. La deuxième page montre un fruit ou un légume aussi grand que ton bébé, avec la taille et le poids du bébé. Après la naissance, le widget passe en mode bébé et affiche l'âge de ton bébé.
 
 Au premier lancement, un court assistant aide à la configuration : choisis la date prévue d'accouchement ou le premier jour des dernières règles, l'autre date est calculée automatiquement. Tout peut être modifié plus tard dans le menu du widget ou dans l'application Connect IQ sur le téléphone.
 
@@ -137,6 +153,14 @@ Le widget est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 
 **Nouveautés**
 ```
+V3.2
+• Nouveau design, assorti au cadran de grossesse
+• Tous les fruits, légumes et icônes redessinés, nets et colorés sur chaque écran
+• L'anneau montre le temps à venir en couleurs plus sombres et grandit chaque jour, un point blanc marque aujourd'hui
+• La page principale affiche la semaine en grands chiffres et la date du terme
+• Comparaison de taille, taille et poids sont maintenant réunis sur une seule page
+• Nouveau glance et nouvelle icône
+
 V3.1
 • Mode bébé : après la naissance, le widget affiche l'âge de ton bébé en jours, semaines et mois, puis en années et mois à partir du premier anniversaire
 • L'anneau montre l'année de vie en cours en 12 segments mensuels, chaque anniversaire mensuel est mis en valeur
@@ -161,7 +185,7 @@ Gravidanza – Settimana, countdown e crescita
 
 **Descrizione**
 ```
-Mostra la settimana di gravidanza in corso, il trimestre e i giorni che mancano al termine. Altre due pagine mostrano le dimensioni e il peso attuali del bebè e un frutto o un ortaggio della stessa grandezza. Dopo la nascita il widget passa alla modalità bebè e mostra l'età del tuo bambino.
+Mostra la settimana di gravidanza in corso, il trimestre e i giorni che mancano al termine. La seconda pagina mostra un frutto o un ortaggio grande come il tuo bebè, con la lunghezza e il peso del bebè. Dopo la nascita il widget passa alla modalità bebè e mostra l'età del tuo bambino.
 
 Al primo avvio un breve assistente aiuta con la configurazione: scegli la data presunta del parto o il primo giorno dell'ultimo ciclo, l'altra data viene calcolata automaticamente. Tutto si può modificare in seguito nel menu del widget o nell'app Connect IQ sul telefono.
 
@@ -187,6 +211,14 @@ Il widget è gratuito. Se ti piace, puoi sostenermi con una donazione: https://w
 
 **Novità**
 ```
+V3.2
+• Nuovo design, abbinato al quadrante per la gravidanza
+• Tutti i frutti, gli ortaggi e le icone ridisegnati, nitidi e colorati su ogni display
+• L'anello mostra il tempo che manca in colori più scuri e cresce ogni giorno, un punto bianco segna oggi
+• La pagina principale mostra la settimana in cifre grandi e la data del parto
+• Confronto, lunghezza e peso sono ora insieme in una sola pagina
+• Nuovo glance e nuova icona dell'app
+
 V3.1
 • Modalità bebè: dopo la nascita il widget mostra l'età del tuo bebè in giorni, settimane e mesi, dal primo compleanno in anni e mesi
 • L'anello mostra l'anno di vita in corso in 12 segmenti mensili, ogni mese compiuto viene evidenziato
@@ -210,7 +242,7 @@ Embarazo – Semana, cuenta atrás y tamaño del bebé
 
 **Descripción**
 ```
-Muestra la semana de embarazo actual, el trimestre y los días que faltan para la fecha prevista de parto. Otras dos páginas muestran el tamaño y el peso actuales del bebé y una fruta o verdura del mismo tamaño. Después del nacimiento, el widget pasa al modo bebé y muestra la edad de tu bebé.
+Muestra la semana de embarazo actual, el trimestre y los días que faltan para la fecha prevista de parto. La segunda página muestra una fruta o verdura tan grande como tu bebé, con el tamaño y el peso del bebé. Después del nacimiento, el widget pasa al modo bebé y muestra la edad de tu bebé.
 
 En el primer inicio, un breve asistente ayuda con la configuración: elige la fecha prevista de parto o el primer día de la última regla y la otra fecha se calcula automáticamente. Todo se puede cambiar más tarde en el menú del widget o en la app Connect IQ del móvil.
 
@@ -236,6 +268,14 @@ El widget es gratuito. Si te gusta, puedes apoyarme con una donación: https://w
 
 **Novedades**
 ```
+V3.2
+• Nuevo diseño, a juego con la esfera de embarazo
+• Todas las frutas, verduras e iconos redibujados, claros y coloridos en cualquier pantalla
+• El anillo muestra el tiempo que falta en colores más oscuros y crece cada día, un punto blanco marca el día de hoy
+• La página principal muestra la semana en cifras grandes y la fecha de parto
+• La comparación, el tamaño y el peso están ahora juntos en una sola página
+• Nuevo glance y nuevo icono de la app
+
 V3.1
 • Modo bebé: después del nacimiento, el widget muestra la edad de tu bebé en días, semanas y meses, y desde el primer cumpleaños en años y meses
 • El anillo muestra el año de vida actual en 12 segmentos mensuales y destaca cada cumplemés
@@ -259,7 +299,7 @@ V3.1
 
 **描述**
 ```
-显示当前孕周、孕期阶段以及距离预产期的天数。另外两页显示宝宝当前的身长和体重，以及一种大小相近的水果或蔬菜。宝宝出生后，小组件切换到宝宝模式，显示宝宝的年龄。
+显示当前孕周、孕期阶段以及距离预产期的天数。第二页显示一种与宝宝大小相近的水果或蔬菜，以及宝宝的身长和体重。宝宝出生后，小组件切换到宝宝模式，显示宝宝的年龄。
 
 首次启动时，简短的设置向导会帮助你完成设置：选择预产期或末次月经第一天，另一个日期会自动计算。之后可以随时在小组件菜单或手机上的 Connect IQ 应用中修改。
 
@@ -285,6 +325,14 @@ V3.1
 
 **新功能**
 ```
+V3.2
+• 全新设计，与孕期表盘风格一致
+• 所有水果、蔬菜和图标均重新绘制，在各种屏幕上都清晰鲜艳
+• 圆环以较暗的颜色显示剩余时间，并且每天增长，白点标记今天
+• 主页以大号数字显示孕周，并显示预产期
+• 大小对比、身长和体重现在合并在同一页
+• 全新的 Glance 和应用图标
+
 V3.1
 • 宝宝模式：宝宝出生后，小组件以天、周和月显示宝宝的年龄，满一岁后以岁和月显示
 • 圆环以 12 个月份分段显示当前这一岁，每个满月都会突出显示
