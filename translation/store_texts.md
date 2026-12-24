@@ -7,11 +7,13 @@ Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöc
 ## English
 
 **Title**
+
 ```
 Pregnancy – Week, Countdown & Baby Size
 ```
 
 **Description**
+
 ```
 Shows your current week of pregnancy, the trimester and the days until the due date. The second page shows a fruit or vegetable as big as your baby, with the baby's length and weight. After the birth the widget switches to baby mode and shows the age of your baby.
 
@@ -38,6 +40,7 @@ The widget is free. If you like it, you can support me with a donation: https://
 ```
 
 **What's new**
+
 ```
 V3.3
 • New design, matching the Pregnancy watch face
@@ -64,11 +67,13 @@ V3.1
 ## Deutsch
 
 **Titel**
+
 ```
 Schwangerschaft – SSW, Countdown & Babygröße
 ```
 
 **Beschreibung**
+
 ```
 Zeigt die aktuelle Schwangerschaftswoche (SSW), das Trimester und die Tage bis zum Geburtstermin. Die zweite Seite zeigt ein Obst oder Gemüse, das so groß ist wie dein Baby, dazu Größe und Gewicht des Babys. Nach der Geburt wechselt das Widget in den Baby-Modus und zeigt das Alter deines Babys.
 
@@ -95,6 +100,7 @@ Das Widget ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende 
 ```
 
 **Neuigkeiten**
+
 ```
 V3.3
 • Neues Design, passend zum Schwangerschafts-Watchface
@@ -121,11 +127,13 @@ V3.1
 ## Français
 
 **Titre**
+
 ```
 Grossesse – Semaine, terme et taille du bébé
 ```
 
 **Description**
+
 ```
 Affiche la semaine d'aménorrhée (SA) en cours, le trimestre et le nombre de jours jusqu'au terme. La deuxième page montre un fruit ou un légume aussi grand que ton bébé, avec la taille et le poids du bébé. Après la naissance, le widget passe en mode bébé et affiche l'âge de ton bébé.
 
@@ -152,6 +160,7 @@ Le widget est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 ```
 
 **Nouveautés**
+
 ```
 V3.3
 • Nouveau design, assorti au cadran de grossesse
@@ -179,11 +188,13 @@ V3.1
 ## Italiano
 
 **Titolo**
+
 ```
 Gravidanza – Settimana, countdown e crescita
 ```
 
 **Descrizione**
+
 ```
 Mostra la settimana di gravidanza in corso, il trimestre e i giorni che mancano al termine. La seconda pagina mostra un frutto o un ortaggio grande come il tuo bebè, con la lunghezza e il peso del bebè. Dopo la nascita il widget passa alla modalità bebè e mostra l'età del tuo bambino.
 
@@ -210,6 +221,7 @@ Il widget è gratuito. Se ti piace, puoi sostenermi con una donazione: https://w
 ```
 
 **Novità**
+
 ```
 V3.3
 • Nuovo design, abbinato al quadrante per la gravidanza
@@ -236,11 +248,13 @@ V3.1
 ## Español
 
 **Título**
+
 ```
 Embarazo – Semana, cuenta atrás y tamaño del bebé
 ```
 
 **Descripción**
+
 ```
 Muestra la semana de embarazo actual, el trimestre y los días que faltan para la fecha prevista de parto. La segunda página muestra una fruta o verdura tan grande como tu bebé, con el tamaño y el peso del bebé. Después del nacimiento, el widget pasa al modo bebé y muestra la edad de tu bebé.
 
@@ -267,6 +281,7 @@ El widget es gratuito. Si te gusta, puedes apoyarme con una donación: https://w
 ```
 
 **Novedades**
+
 ```
 V3.3
 • Nuevo diseño, a juego con la esfera de embarazo
@@ -293,11 +308,13 @@ V3.1
 ## 中文（简体）
 
 **标题**
+
 ```
 孕期 – 孕周、倒计时与宝宝大小
 ```
 
 **描述**
+
 ```
 显示当前孕周、孕期阶段以及距离预产期的天数。第二页显示一种与宝宝大小相近的水果或蔬菜，以及宝宝的身长和体重。宝宝出生后，小组件切换到宝宝模式，显示宝宝的年龄。
 
@@ -324,6 +341,7 @@ V3.1
 ```
 
 **新功能**
+
 ```
 V3.3
 • 全新设计，与孕期表盘风格一致
