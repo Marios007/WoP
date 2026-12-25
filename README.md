@@ -64,6 +64,7 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - Glance view with trimester progress bar, current week and countdown
 - Size comparison with fruit and vegetables, with the length and weight of the baby
 - Two pages with page indicator (on watches with Connect IQ 3.4 or newer)
+- The ring fills up when the app is opened or the page changes
 - Week counting style selectable: started week (6W+3 = week 7, German SSW) or completed weeks (6W+3 = week 6); the default depends on the watch language
 - Start of the 2nd and 3rd trimester adjustable
 - Baby mode after the birth: age of the baby in days, weeks and months (from the first birthday on in years and months), the current year of life as a ring, a page about the birth

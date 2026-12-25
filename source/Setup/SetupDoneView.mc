@@ -9,6 +9,7 @@ class SetupDoneView extends WatchUi.View {
 
     private var _calc;
     private var _drawer as WoPDrawer;
+    private var _sweep as Sweep = new Sweep();
 
     function initialize(calc, drawer) {
         View.initialize();
@@ -20,13 +21,21 @@ class SetupDoneView extends WatchUi.View {
         return WatchUi.loadResource(id) as String;
     }
 
+    function onShow() as Void {
+        _sweep.start();
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
+    }
+
     function onUpdate(dc as Dc) as Void {
         var dates = _calc.getDates() as Dictionary;
         var trimester = dates[:trimester] as Number;
         var h = dc.getHeight();
         var small = [Graphics.FONT_XTINY] as Array<FontDefinition>;
         _drawer.clear(dc);
-        _drawer.drawPregnancyRing(dc, dates);
+        _drawer.drawPregnancyRing(dc, dates, _sweep.part());
         if (trimester == 0) {
             // date out of range -> BACK leads to the date picker again
             _drawer.drawLine(dc, h * 0.28, str(Rez.Strings.glance_invalid), Graphics.COLOR_ORANGE, _drawer.LINE_FONTS);

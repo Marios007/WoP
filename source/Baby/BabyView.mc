@@ -22,12 +22,21 @@ class BabyView extends WatchUi.View {
 
     private var _calc;
     private var _drawer as WoPDrawer;
+    private var _sweep as Sweep = new Sweep();
     private var _image as BitmapResource?;
 
     function initialize(calc, drawer) {
         View.initialize();
         _calc = calc;
         _drawer = drawer;
+    }
+
+    function onShow() as Void {
+        _sweep.start();
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
     }
 
     function onLayout(dc as Dc) as Void {
@@ -65,7 +74,7 @@ class BabyView extends WatchUi.View {
         var months = age[:months] as Number;
         var monthDays = age[:monthDays] as Number;
         _drawer.clear(dc);
-        _drawer.drawBabyRing(dc, age[:fraction] as Numeric);
+        _drawer.drawBabyRing(dc, age[:fraction] as Numeric, _sweep.part());
         drawTop(dc, days, months, monthDays);
 
         var big = days.toString();

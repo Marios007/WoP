@@ -9,12 +9,21 @@ class BirthView extends WatchUi.View {
 
     private var _calc;
     private var _drawer as WoPDrawer;
+    private var _sweep as Sweep = new Sweep();
     private var _image as BitmapResource?;
 
     function initialize(calc, drawer) {
         View.initialize();
         _calc = calc;
         _drawer = drawer;
+    }
+
+    function onShow() as Void {
+        _sweep.start();
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
     }
 
     function onLayout(dc as Dc) as Void {
@@ -50,7 +59,7 @@ class BirthView extends WatchUi.View {
     function onUpdate(dc as Dc) as Void {
         var name = $.babyName();
         _drawer.clear(dc);
-        _drawer.drawBabyRing(dc, (_calc.getBabyAge() as Dictionary)[:fraction] as Numeric);
+        _drawer.drawBabyRing(dc, (_calc.getBabyAge() as Dictionary)[:fraction] as Numeric, _sweep.part());
         _drawer.drawLabel(dc, (name != null) ? Lang.format(str(Rez.Strings.bornOnName), [name]) : str(Rez.Strings.bornOn),
             Graphics.COLOR_LT_GRAY);
         var month = WatchUi.loadResource($.monthIds()[Properties.getValue("birthMonth") - 1] as ResourceId) as String;

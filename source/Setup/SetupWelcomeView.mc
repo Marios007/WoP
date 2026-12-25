@@ -20,7 +20,7 @@ class SetupWelcomeView extends WatchUi.View {
     function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
         // the empty ring of the pregnancy, it fills up with the date
-        new WoPDrawer().drawPregnancyRing(dc, {:trimester => 0, :tri2angle => -18, :tri3angle => -162});
+        new WoPDrawer().drawPregnancyRing(dc, {:trimester => 0, :tri2angle => -18, :tri3angle => -162}, 1.0);
         $.drawStartHint(dc);
     }
 }

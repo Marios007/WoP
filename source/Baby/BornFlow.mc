@@ -125,7 +125,7 @@ class BornQuestionView extends WatchUi.View {
     function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
         // the full ring of the pregnancy
-        new WoPDrawer().drawPregnancyRing(dc, {:trimester => 3, :angle => -270, :tri2angle => -18, :tri3angle => -162});
+        new WoPDrawer().drawPregnancyRing(dc, {:trimester => 3, :angle => -270, :tri2angle => -18, :tri3angle => -162}, 1.0);
         $.drawStartHint(dc);
     }
 }

@@ -42,6 +42,9 @@ The widget is free. If you like it, you can support me with a donation: https://
 **What's new**
 
 ```
+V3.4
+• The ring fills up when you open the app or change the page
+
 V3.3
 • New design, matching the Pregnancy watch face
 • All fruits, vegetables and icons redrawn, clear and colorful on every display
@@ -102,6 +105,9 @@ Das Widget ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende 
 **Neuigkeiten**
 
 ```
+V3.4
+• Der Ring füllt sich, wenn du die App öffnest oder die Seite wechselst
+
 V3.3
 • Neues Design, passend zum Schwangerschafts-Watchface
 • Alle Früchte, Gemüse und Icons neu gezeichnet, klar und farbig auf jedem Display
@@ -162,6 +168,9 @@ Le widget est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 **Nouveautés**
 
 ```
+V3.4
+• L'anneau se remplit à l'ouverture de l'application et au changement de page
+
 V3.3
 • Nouveau design, assorti au cadran de grossesse
 • Tous les fruits, légumes et icônes redessinés, nets et colorés sur chaque écran
@@ -223,6 +232,9 @@ Il widget è gratuito. Se ti piace, puoi sostenermi con una donazione: https://w
 **Novità**
 
 ```
+V3.4
+• L'anello si riempie quando apri l'app o cambi pagina
+
 V3.3
 • Nuovo design, abbinato al quadrante per la gravidanza
 • Tutti i frutti, gli ortaggi e le icone ridisegnati, nitidi e colorati su ogni display
@@ -283,6 +295,9 @@ El widget es gratuito. Si te gusta, puedes apoyarme con una donación: https://w
 **Novedades**
 
 ```
+V3.4
+• El anillo se llena al abrir la app o cambiar de página
+
 V3.3
 • Nuevo diseño, a juego con la esfera de embarazo
 • Todas las frutas, verduras e iconos redibujados, claros y coloridos en cualquier pantalla
@@ -343,6 +358,9 @@ V3.1
 **新功能**
 
 ```
+V3.4
+• 打开应用或切换页面时，圆环会动态填充
+
 V3.3
 • 全新设计，与孕期表盘风格一致
 • 所有水果、蔬菜和图标均重新绘制，在各种屏幕上都清晰鲜艳

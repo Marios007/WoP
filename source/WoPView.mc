@@ -8,12 +8,21 @@ class WoPView extends WatchUi.View {
 
     private var _calc;
     private var _drawer as WoPDrawer;
+    private var _sweep as Sweep = new Sweep();
     private var _image as BitmapResource?;
 
     function initialize(calc, drawer) {
         View.initialize();
         _calc = calc;
         _drawer = drawer;
+    }
+
+    function onShow() as Void {
+        _sweep.start();
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
     }
 
     function onLayout(dc as Dc) as Void {
@@ -41,7 +50,7 @@ class WoPView extends WatchUi.View {
         var dates = _calc.getDates() as Dictionary;
         var trimester = dates[:trimester] as Number;
         _drawer.clear(dc);
-        _drawer.drawPregnancyRing(dc, dates);
+        _drawer.drawPregnancyRing(dc, dates, _sweep.part());
         if (trimester == 0) {
             drawHint(dc, dates[:countdown] as Number);
             return;

@@ -59,9 +59,10 @@ class WoPDrawer {
 
     //! the three trimesters: bright up to today, dark for the time to come, a white dot for today
     //! @param dates see WoPcalcDates.getDates; an invalid date shows the dark ring without the dot
-    function drawPregnancyRing(dc as Dc, dates as Dictionary) as Void {
+    //! @param part share of the way from the top to today, see Sweep
+    function drawPregnancyRing(dc as Dc, dates as Dictionary, part as Float) as Void {
         var valid = (dates[:trimester] as Number) != 0;
-        var angle = valid ? dates[:angle] as Number : 90;
+        var angle = valid ? sweepAngle(dates[:angle] as Number, part) : 90;
         var borders = [90, dates[:tri2angle] as Number, dates[:tri3angle] as Number, -270] as Array<Number>;
         var colors = [$.TRI1_COLOR, $.TRI2_COLOR, $.TRI3_COLOR] as Array<Number>;
         if (dc has :setAntiAlias) {
@@ -86,11 +87,11 @@ class WoPDrawer {
 
     //! baby mode: the current year of life in 12 months, bright up to today
     //! @param fraction share of the year of life (0..1)
-    function drawBabyRing(dc as Dc, fraction as Numeric) as Void {
+    function drawBabyRing(dc as Dc, fraction as Numeric, part as Float) as Void {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        var angle = 90 - (fraction * 360).toNumber();
+        var angle = sweepAngle(90 - (fraction * 360).toNumber(), part);
         dc.setPenWidth(ringWidth(dc));
         arc(dc, angle, -270, _dim[3]);
         arc(dc, 90, angle, $.BABY_COLOR);
@@ -100,6 +101,10 @@ class WoPDrawer {
             arc(dc, a + gap, a - gap, Graphics.COLOR_BLACK);
         }
         drawDot(dc, angle);
+    }
+
+    private function sweepAngle(angle as Number, part as Float) as Number {
+        return 90 - ((90 - angle) * part).toNumber();
     }
 
     //! white dot with a black edge at the current position on the ring

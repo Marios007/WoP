@@ -7,6 +7,7 @@ class WoPView2 extends WatchUi.View {
 
     private var _calc;
     private var _drawer as WoPDrawer;
+    private var _sweep as Sweep = new Sweep();
     private var _image as BitmapResource?;
     private var _imageId as ResourceId?;
     private var _ruler as BitmapResource?;
@@ -16,6 +17,14 @@ class WoPView2 extends WatchUi.View {
         View.initialize();
         _calc = calc;
         _drawer = drawer;
+    }
+
+    function onShow() as Void {
+        _sweep.start();
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
     }
 
     function onLayout(dc as Dc) as Void {
@@ -34,7 +43,7 @@ class WoPView2 extends WatchUi.View {
         var image = _image as BitmapResource;
         var h = dc.getHeight();
         _drawer.clear(dc);
-        _drawer.drawPregnancyRing(dc, dates);
+        _drawer.drawPregnancyRing(dc, dates, _sweep.part());
 
         // weeks 0-3 ("still too small") and the invalid date row are complete
         // sentences on their own, so "Your baby is the size of" is left out
