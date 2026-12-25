@@ -3,7 +3,7 @@ using Toybox.System;
 using Toybox.Graphics as Gfx;
 
 //! app version shown on the about page - update with every release
-const APP_VERSION = "3.3";
+const APP_VERSION = "3.4";
 
 class AboutView extends WatchUi.View {
 

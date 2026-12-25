@@ -72,6 +72,10 @@ https://apps.garmin.com/de-DE/apps/35876c51-1fcb-4781-88b4-0130060010dc
 - New pregnancy from the baby mode menu: clears the birth and the name and starts the setup assistant again
 - Available in 6 languages (GER/ENG/ESP/ITA/FRE/Simplified Chinese)
 
+## What's new in 3.4
+
+- The ring fills up when you open the app or change the page
+
 ## What's new in 3.3
 
 - New design in the look of the Pregnancy watch face: week in large digits next to an illustration, trimester, countdown and due date on the main page

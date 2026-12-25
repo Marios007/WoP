@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für Version 3.3
+# Connect IQ Store – Texte für Version 3.4
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
